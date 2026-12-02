@@ -700,6 +700,48 @@
  .pnd td{background:#fffbeb}
  &[data-theme="dark"] .pnb{background:linear-gradient(90deg,#1a1505,#241c06);border-color:#3d3010;color:#fde68a}
  &[data-theme="dark"] .pnd td{background:rgba(245,158,11,.09)}
+ .skh{margin-top:6px;padding-top:18px;border-top:1px solid #e2e8f0}
+ .skh h4{font-size:14px;font-weight:700;color:#0f172a}
+ .skh p{margin-top:2px;font-size:12.5px}
+ .dkg{margin-top:0}
+ .dkg.s1{grid-template-columns:1fr}
+ .dkg.s1 .dkl{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+ .dkk{margin-bottom:16px}
+ .dkl{display:grid;gap:10px}
+ .dkr{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 14px;border:1px solid #e2e8f0;border-radius:12px;background:rgba(248,250,252,.6);color:#0f172a;text-decoration:none;transition:border-color .15s,background-color .15s}
+ .dkr:hover{border-color:#1d4ed8;background:#fff}
+ .dkr:focus-visible,.dkb:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+ .dkt{flex:1;min-width:0}
+ .dkt b{display:block;font-size:13.5px;font-weight:700;color:#0f172a}
+ .dkt small{display:block;margin-top:1px;font-size:12.5px;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .dke{width:16px;height:16px;color:#94a3b8}
+ .dkr:hover .dke{color:#1d4ed8}
+ .dkc{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center}
+ .dkc .ic{width:20px;height:20px}
+ .dkc.lg{width:48px;height:48px;border-radius:13px;margin-bottom:16px}.dkc.lg .ic{width:24px;height:24px}
+ .dkc.yt{background:#fee2e2;color:#dc2626}
+ .dkc.tt{background:#e2e8f0;color:#0f172a}
+ .dkc.ig{background:#fce7f3;color:#be185d}
+ .dkc.gl{background:#dbeafe;color:#1d4ed8}
+ .dkf{display:flex;flex-direction:column;align-items:flex-start}
+ .dkf .dxs{line-height:1.55;margin-bottom:18px}
+ .dkb{height:44px;padding:0 18px;margin-top:auto}
+ .dkh{margin-top:10px;font-size:12px;color:#64748b;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ &[data-theme="dark"] .skh{border-top-color:#252a33}
+ &[data-theme="dark"] .skh h4{color:#f1f5f9}
+ &[data-theme="dark"] .dkr{background:#05080f;border-color:#252a33;color:#f1f5f9}
+ &[data-theme="dark"] .dkr:hover{background:#080b13;border-color:#06b6d4}
+ &[data-theme="dark"] .dkr:focus-visible,&[data-theme="dark"] .dkb:focus-visible{outline-color:#06b6d4}
+ &[data-theme="dark"] .dkt b{color:#f1f5f9}
+ &[data-theme="dark"] .dkt small,&[data-theme="dark"] .dkh{color:#94a3b8}
+ &[data-theme="dark"] .dke{color:#64748b}
+ &[data-theme="dark"] .dkr:hover .dke{color:#06b6d4}
+ &[data-theme="dark"] .dkc.yt{background:rgba(239,68,68,.16);color:#f87171}
+ &[data-theme="dark"] .dkc.tt{background:#141821;color:#e2e8f0}
+ &[data-theme="dark"] .dkc.ig{background:rgba(236,72,153,.16);color:#f472b6}
+ &[data-theme="dark"] .dkc.gl{background:rgba(6,182,212,.15);color:#06b6d4}
+ @media(max-width:860px){.dkg.s1 .dkl{grid-template-columns:1fr}}
+ @media(prefers-reduced-motion:reduce){.dkr{transition:none}}
  @media(max-width:560px){.pnb{flex-wrap:wrap}.pnb .btn{margin-left:0;width:100%}}
  @media(min-width:861px){.lgw{zoom:.9}}
 }
@@ -777,7 +819,12 @@ const P = {
   clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2', alert: 'M12 3l10 18H2z M12 10v5 M12 18h.01', more: 'M5 12h.01 M12 12h.01 M19 12h.01',
   eye: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', x: 'M6 6l12 12 M18 6L6 18',
   print: 'M6 9V3h12v6 M6 18H4v-7h16v7h-2 M6 14h12v7H6z', bulb: 'M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',
-  target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 12h.01', lock: 'M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4', book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20 M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5z', grid: 'M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z', folder: 'M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', link: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7', award: 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z M8.2 13.9L7 23l5-3 5 3-1.2-9.1', play: 'M7 4l13 8-13 8z', cube: 'M12 2l9 5v10l-9 5-9-5V7z M12 12l9-5 M12 12L3 7 M12 12v10'
+  target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 12h.01', lock: 'M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4', book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20 M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5z', grid: 'M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z', folder: 'M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', link: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7', award: 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z M8.2 13.9L7 23l5-3 5 3-1.2-9.1', play: 'M7 4l13 8-13 8z', cube: 'M12 2l9 5v10l-9 5-9-5V7z M12 12l9-5 M12 12L3 7 M12 12v10',
+  youtube: 'M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49 49 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49 49 0 0 1-16.2 0A2 2 0 0 1 2.5 17z M10 15l5-3-5-3z',
+  tiktok: 'M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5',
+  instagram: 'M2 7a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z M17.5 6.5h.01',
+  image: 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21',
+  ext: 'M15 3h6v6 M10 14L21 3 M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'
 };
 const ic = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
 
@@ -787,7 +834,7 @@ const dd = n => { const x = new Date(); x.setDate(x.getDate() + n); return fmtD(
 const mem = {};
 if (IS_PREVIEW) {
   Object.assign(mem, {
-    pengaturan: [{ ...DEF }],
+    pengaturan: [{ ...DEF, link_youtube: 'https://www.youtube.com/@mgmpinformatika', link_tiktok: 'https://www.tiktok.com/@mgmpinformatika', link_instagram: 'https://www.instagram.com/mgmpinformatika', link_galeri_dokumentasi: 'https://photos.app.goo.gl/contoh' }],
     anggota: [
       { id: 'a1', kode_anggota: 'MGMP-001', nip_niy: '198501012010011001', nuptk: null, nama_lengkap: 'Budi Santoso, S.Kom', jenis_kelamin: 'Laki-laki', tempat_lahir: 'Bandar Lampung', tanggal_lahir: '1985-01-01', asal_sekolah: 'SMP Negeri 1 Bandar Lampung', jabatan_mgmp: 'Ketua', username: 'peserta', password: 'edudigital', foto_url: '', face_descriptor: null },
       { id: 'a2', kode_anggota: 'MGMP-002', nip_niy: null, nuptk: '1234567890123456', nama_lengkap: 'Siti Nurhaliza, S.Pd', jenis_kelamin: 'Perempuan', tempat_lahir: 'Metro', tanggal_lahir: '1990-05-12', asal_sekolah: 'SMP Negeri 5 Metro', jabatan_mgmp: 'Sekretaris', username: 'siti', password: 'edudigital', foto_url: '', face_descriptor: null }],
@@ -900,6 +947,32 @@ const aktifA = () => S.anggota.filter(a => a.status !== 'Menunggu' && a.status !
 const pnm = id => { const p = S.pertemuan.find(x => x.id === id); return p ? `${tgl(p.tanggal)} • ${h(p.judul)}` : '-' };
 const av = a => a?.foto_url ? `<img class="av" src="${h(a.foto_url)}" alt="">` : `<span class="av">${h(ini(a?.nama_lengkap))}</span>`;
 const empty = (t = 'Belum ada data.') => `<div class="em">${t}</div>`;
+
+// ---------- tautan media sosial & galeri dokumentasi (diatur admin di Pengaturan) ----------
+const SOC = {
+  link_youtube: { nama: 'YouTube', ikon: 'youtube', cls: 'yt', host: ['youtube.com', 'youtu.be'], contoh: 'https://www.youtube.com/@namakanal', ket: 'Video kegiatan dan pembelajaran' },
+  link_tiktok: { nama: 'TikTok', ikon: 'tiktok', cls: 'tt', host: ['tiktok.com'], contoh: 'https://www.tiktok.com/@namaakun', ket: 'Cuplikan singkat kegiatan' },
+  link_instagram: { nama: 'Instagram', ikon: 'instagram', cls: 'ig', host: ['instagram.com', 'instagr.am'], contoh: 'https://www.instagram.com/namaakun', ket: 'Foto dan kabar terbaru' },
+  link_galeri_dokumentasi: { nama: 'Galeri Dokumentasi', ikon: 'image', cls: 'gl', host: [], contoh: 'https://photos.app.goo.gl/...', ket: '' }
+};
+const SOC_KEYS = Object.keys(SOC);
+// Hanya http(s) tanpa kredensial; selain itu dianggap tidak valid (mencegah javascript:, data:, dll).
+const safeUrl = v => {
+  v = String(v ?? '').trim(); if (!v) return '';
+  if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+  try { const u = new URL(v); return (u.protocol === 'https:' || u.protocol === 'http:') && u.hostname.includes('.') && !u.username && !u.password ? u.href : '' } catch { return '' }
+};
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return '' } };
+const hostOk = (k, u) => { const d = SOC[k].host; if (!d.length) return true; const x = hostOf(u); return d.some(y => x === y || x.endsWith('.' + y)) };
+const handleOf = (k, u) => {
+  try {
+    const p = new URL(u).pathname.split('/').filter(Boolean), a = p[0] ? decodeURIComponent(p[0]) : '';
+    if ((k === 'link_youtube' || k === 'link_tiktok') && a.startsWith('@')) return a;
+    if (k === 'link_instagram' && a && !['p', 'reel', 'reels', 'explore', 'stories', 'tv'].includes(a)) return '@' + a;
+  } catch { }
+  return '';
+};
+const tautan = () => SOC_KEYS.map(k => ({ k, u: safeUrl(S.set[k]) })).filter(x => x.u);
 
 // ---------- muat data ----------
 async function loadAll() {
@@ -1060,8 +1133,17 @@ PG.dash = () => {
   return `${adm ? pendBanner() : ''}<div class="bnr"><div class="bt"><small><i></i>Tahun Ajaran ${h(S.set.tahun_ajaran)} • MGMP ${h(S.set.mapel)}</small><h2>${adm ? 'Selamat Bekerja, Administrator MGMP' : 'Selamat Berkolaborasi, ' + h(S.user.nama_lengkap)}.</h2><p>Satu portal bagi guru ${h(S.set.mapel)} Kota Bandar Lampung untuk berbagi media belajar, bahan ajar, video, E-Book hingga Augmented Reality, sekaligus berkolaborasi dalam kegiatan MGMP.</p></div><div class="bb2"><button class="btn ow" data-act="go" data-p="${adm ? 'rekap' : 'presensi'}">${ic(adm ? 'chart' : 'camera')}Presensi</button><button class="btn y" data-act="go" data-p="${adm ? 'pertemuan' : 'konten'}">${ic(adm ? 'calendar' : 'plus')}${adm ? 'Set Pertemuan' : 'Bagikan Media Ajar'}</button></div></div>
   <div class="sts">${cards.map(c => `<div class="st st-${c[3]}"><div class="bb ${c[3]}">${ic(c[0])}</div><div><small>${c[1]}</small><b>${c[2]}</b><span class="${c[5] || ''}">${h(c[4])}</span></div></div>`).join('')}</div>
   <div class="dxg"><div class="cc"><div class="dxh"><div><h3 class="dxn">Pertemuan Mendatang</h3><p class="dxs">Jadwal, lokasi, dan seragam pertemuan MGMP terdekat</p></div><button type="button" class="dxl" data-act="go" data-p="${adm ? 'pertemuan' : 'presensi'}">${adm ? 'Kelola Semua' : 'Buka Presensi'} →</button></div>${ups.map(p => `<div class="dxu"><div class="dxt">${bg(pSt(p))}<b>${h(p.judul)}</b><span class="dxd">${p.tanggal}</span></div><p>${T5(p.jam_mulai)} - ${T5(p.jam_selesai)} WIB • ${h(p.tempat)} • Dresscode: ${h(p.dresscode || '-')}.</p></div>`).join('') || empty('Belum ada pertemuan terjadwal.')}</div>
-  <div class="cc"><h3 class="dxn">Komposisi Media Pembelajaran</h3><p class="dxs">Jumlah media ajar per jenis</p><div class="dxb">${jl.map(([j, n]) => `<div><div><span>${h(j)}</span><b>${n} Media Ajar</b></div><i><u style="width:${Math.max(6, Math.round(n / jmax * 100))}%"></u></i></div>`).join('') || empty('Belum ada media ajar.')}</div><h4 class="dxk">Kontributor Media Ajar Teratas:</h4>${tk.slice(0, 3).map(x => `<div class="dxr"><b>${h(x.nama)}</b><em>${x.n}</em></div>`).join('') || empty('Belum ada media ajar dari anggota.')}</div></div>`;
+  <div class="cc"><h3 class="dxn">Komposisi Media Pembelajaran</h3><p class="dxs">Jumlah media ajar per jenis</p><div class="dxb">${jl.map(([j, n]) => `<div><div><span>${h(j)}</span><b>${n} Media Ajar</b></div><i><u style="width:${Math.max(6, Math.round(n / jmax * 100))}%"></u></i></div>`).join('') || empty('Belum ada media ajar.')}</div><h4 class="dxk">Kontributor Media Ajar Teratas:</h4>${tk.slice(0, 3).map(x => `<div class="dxr"><b>${h(x.nama)}</b><em>${x.n}</em></div>`).join('') || empty('Belum ada media ajar dari anggota.')}</div></div>${dokSosial(adm)}`;
 };
+// Kartu "Media Sosial" + "Galeri Dokumentasi" di Dashboard. Anggota tidak melihat apa pun bila belum ada tautan.
+function dokSosial(adm) {
+  const ls = tautan(), gl = ls.find(x => x.k === 'link_galeri_dokumentasi'), sos = ls.filter(x => x !== gl);
+  const buka = (k, u) => `target="_blank" rel="noopener noreferrer" href="${h(u)}" aria-label="Buka ${SOC[k].nama} di tab baru"`;
+  if (!ls.length) return adm ? `<div class="cc dkk"><div class="dxh" style="margin:0"><div><h3 class="dxn">Media Sosial dan Dokumentasi</h3><p class="dxs">Tautan YouTube, TikTok, Instagram, dan galeri dokumentasi belum diatur.</p></div><button type="button" class="dxl" data-act="go" data-p="set">Atur Tautan</button></div></div>` : '';
+  const kS = `<div class="cc"><div class="dxh"><div><h3 class="dxn">Media Sosial MGMP</h3><p class="dxs">Ikuti video dan kabar terbaru kegiatan MGMP ${h(S.set.mapel)}</p></div>${adm ? '<button type="button" class="dxl" data-act="go" data-p="set">Ubah Tautan</button>' : ''}</div><div class="dkl">${sos.map(({ k, u }) => `<a class="dkr" ${buka(k, u)}><span class="dkc ${SOC[k].cls}">${ic(SOC[k].ikon)}</span><span class="dkt"><b>${SOC[k].nama}</b><small>${h(handleOf(k, u) || hostOf(u))}</small></span>${ic('ext', 'dke')}</a>`).join('')}</div></div>`;
+  const kG = `<div class="cc dkf"><span class="dkc gl lg">${ic('image')}</span><h3 class="dxn">Galeri Dokumentasi</h3><p class="dxs">Foto dan arsip kegiatan MGMP ${h(S.set.mapel)} Kota Bandar Lampung, dari pertemuan rutin hingga workshop.</p><a class="btn dkb" ${buka('link_galeri_dokumentasi', gl?.u || '')}>${ic('ext')}Buka Galeri</a><small class="dkh">${h(hostOf(gl?.u))}</small></div>`;
+  return `<div class="dxg dkg${sos.length && gl ? '' : ' s1'}">${sos.length ? kS : ''}${gl ? kG : ''}</div>`;
+}
 HK.dash = () => {
   if (!window.Chart) return; const D = Chart.defaults;
   D.font.family = "Inter,system-ui,sans-serif"; D.font.size = 12; D.font.weight = 500; D.color = app.dataset.theme === 'dark' ? '#94a3b8' : '#64748b';
@@ -1406,15 +1488,28 @@ PG.set = () => S.role === 'admin' ? `<div class="cc" style="max-width:720px"><h3
   <div class="f"><label>Mata Pelajaran (MGMP)</label><input class="in" name="mapel" required value="${h(S.set.mapel)}"></div>
   <div class="f"><label>Tahun Ajaran</label><input class="in" name="tahun_ajaran" required placeholder="2026/2027" value="${h(S.set.tahun_ajaran)}"></div>
   <div class="f w"><label>Gambar Logo (URL)</label><input class="in" name="logo_url" value="${h(S.set.logo_url || '')}"></div>
-  <div class="f w"><label>atau Unggah Logo Baru</label><input class="in" type="file" name="logo_file" accept="image/*"><img src="${h(S.set.logo_url || LOGO)}" alt="" style="width:80px;height:80px;object-fit:contain;margin-top:8px"></div></div>
+  <div class="f w"><label>atau Unggah Logo Baru</label><input class="in" type="file" name="logo_file" accept="image/*"><img src="${h(S.set.logo_url || LOGO)}" alt="" style="width:80px;height:80px;object-fit:contain;margin-top:8px"></div>
+  <div class="f w skh"><h4>Media Sosial dan Dokumentasi</h4><p class="mu">Tautan ini tampil di Dashboard semua pengguna. Kosongkan kolom yang tidak dipakai.</p></div>
+  ${SOC_KEYS.map(k => `<div class="f w"><label for="lk_${k}">${SOC[k].nama}</label><input class="in" id="lk_${k}" name="${k}" inputmode="url" autocomplete="off" placeholder="${SOC[k].contoh}" value="${h(S.set[k] || '')}">${k === 'link_galeri_dokumentasi' ? '<small class="mu">Link album Google Foto, folder Google Drive, atau situs lain. Atur akses "Siapa saja yang memiliki link" agar bisa dibuka anggota.</small>' : ''}</div>`).join('')}</div>
   <div class="mf"><button class="btn">Simpan Pengaturan</button></div></form></div>${bkCard()}`
   : `<div class="gr two"><div class="cc"><h3>${ic('camera')}Foto & Wajah</h3><div style="display:flex;gap:16px;align-items:center;margin-bottom:12px">${S.user.foto_url ? `<img class="pfv" src="${h(S.user.foto_url)}" alt="">` : `<span class="av pfv" style="font-size:34px">${h(ini(S.user.nama_lengkap))}</span>`}<div class="mu">Foto dipakai pada kartu anggota. Wajah ${S.user.face_descriptor ? '<b>sudah</b>' : '<b>belum</b>'} terdaftar untuk presensi.</div></div>
   <form id="ffoto"><div class="f"><label>Ganti Foto</label><input class="in" type="file" name="foto" accept="image/*" required></div><div class="mf" style="justify-content:flex-start"><button class="btn">${ic('upload')}Simpan Foto</button><button type="button" class="btn o" data-act="enroll">${ic('camera')}Rekam Wajah</button></div></form></div>
   <div class="cc"><h3>${ic('lock')}Ganti Password</h3><form id="fpw"><div class="fg"><div class="f w"><label>Password Lama</label><input class="in" type="password" name="lama" required></div><div class="f"><label>Password Baru</label><input class="in" type="password" name="baru" required minlength="4"></div><div class="f"><label>Ulangi Password Baru</label><input class="in" type="password" name="ulang" required></div></div><div class="mf"><button class="btn">Simpan Password</button></div></form></div></div>`;
 FM.fs = async f => {
   const d = fd(f), file = f.logo_file.files[0]; let logo = d.logo_url.trim();
+  const tl = {};
+  for (const k of SOC_KEYS) {
+    const raw = String(d[k] ?? '').trim(); if (!raw) { tl[k] = null; continue }
+    const u = safeUrl(raw); if (!u) throw new Error(`Tautan ${SOC[k].nama} tidak valid. Tempel alamat lengkap, misalnya ${SOC[k].contoh}`);
+    if (!hostOk(k, u)) throw new Error(`Tautan ${SOC[k].nama} harus berasal dari ${SOC[k].host.join(' atau ')}.`);
+    tl[k] = u;
+  }
   if (file) { const ext = (file.type.split('/')[1] || 'png').replace('svg+xml', 'svg'); logo = await upFile('logo', `logo-${Date.now()}.${ext}`, file) }
-  await DB.set('pengaturan', 1, { nama_aplikasi: d.nama_aplikasi.trim(), mapel: d.mapel.trim(), tahun_ajaran: d.tahun_ajaran.trim(), logo_url: logo || null });
+  const patch = { nama_aplikasi: d.nama_aplikasi.trim(), mapel: d.mapel.trim(), tahun_ajaran: d.tahun_ajaran.trim(), logo_url: logo || null };
+  // Kolom tautan baru dikirim bila sudah ada di database (migrasi dijalankan) atau bila admin mengisinya.
+  if (SOC_KEYS[0] in S.set || SOC_KEYS.some(k => tl[k])) Object.assign(patch, tl);
+  try { await DB.set('pengaturan', 1, patch) }
+  catch (e) { if (/link_(youtube|tiktok|instagram|galeri)/i.test(String(e?.message))) throw new Error('Kolom tautan belum ada di database. Jalankan supabase/migrasi-tautan-media-sosial.sql di Supabase SQL Editor, lalu simpan ulang.'); throw e }
   await loadAll(); root.innerHTML = shell(); go('set'); toast('Pengaturan tersimpan');
 };
 FM.ffoto = async f => {

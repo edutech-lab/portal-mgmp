@@ -31,3 +31,7 @@ Lihat `PANDUAN.md`.
 
 ## Buat Akun
 Halaman login mendukung pendaftaran mandiri (tombol *Buat Akun*) dengan persetujuan admin. Jalankan `supabase/migrasi-pendaftaran-akun.sql` lebih dulu; lihat `PANDUAN.md` bagian 9.
+
+## Media Sosial & Galeri Dokumentasi
+Dashboard menampilkan tautan YouTube, TikTok, Instagram, dan galeri dokumentasi yang diatur Admin di menu *Pengaturan*.
+Jalankan `supabase/migrasi-tautan-media-sosial.sql` lebih dulu; lihat `PANDUAN.md` bagian 10.

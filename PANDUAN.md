@@ -28,7 +28,7 @@
 ## 3. Supabase (setelah punya alamat Vercel)
 Supabase -> Authentication -> URL Configuration: isi **Site URL** dengan alamat Vercel
 (mis. `https://portal-mgmp.vercel.app` atau domain sekolah) dan tambahkan di **Redirect URLs**.
-Database tidak berubah pada versi ini, jadi tidak ada SQL baru yang wajib dijalankan.
+Versi ini menambah 4 kolom tautan pada tabel `pengaturan`: jalankan `supabase/migrasi-tautan-media-sosial.sql` sekali di SQL Editor (lihat bagian 10).
 
 ## 4. Domain sekolah (opsional)
 Vercel -> Project -> Settings -> Domains -> tambahkan `mgmp.smpn1-bandarlampung.sch.id`,
@@ -106,3 +106,21 @@ ditampilkan. Pada saat itu password diatur ulang menjadi tanggal lahir (HHBBTTTT
 - Pendaftaran tidak memakai Supabase Authentication, sehingga tidak ada pendaftar yang bisa menjadi Admin.
 - Aplikasi ini (sejak versi sebelumnya) menyimpan password anggota apa adanya di tabel `anggota`. Itu bukan praktik aman;
   pertimbangkan migrasi login anggota ke Supabase Auth atau Edge Function pada pembaruan berikutnya.
+
+## 10. Media Sosial & Galeri Dokumentasi di Dashboard
+Dashboard menampilkan kartu **Media Sosial MGMP** (YouTube, TikTok, Instagram) dan **Galeri Dokumentasi**.
+Isi tautannya dari menu **Pengaturan** (khusus Admin). Kolom yang dikosongkan tidak ditampilkan; jika semuanya kosong,
+anggota tidak melihat kartu itu dan Admin melihat tombol **Atur Tautan**.
+
+**Langkah pemasangan (urutan penting):**
+1. Supabase -> SQL Editor -> jalankan `supabase/migrasi-tautan-media-sosial.sql`. Ini menambah kolom `link_youtube`, `link_tiktok`,
+   `link_instagram`, dan `link_galeri_dokumentasi` pada tabel `pengaturan`. Data lama tidak berubah.
+2. Unggah `public/index.html` terbaru ke GitHub (commit), tunggu Vercel selesai deploy.
+3. Masuk sebagai Admin -> **Pengaturan** -> bagian *Media Sosial dan Dokumentasi* -> tempel tautan -> **Simpan Pengaturan**.
+
+**Catatan:**
+- Tautan YouTube harus dari `youtube.com`/`youtu.be`, TikTok dari `tiktok.com`, Instagram dari `instagram.com`. Galeri boleh dari situs mana pun (Google Foto, Google Drive, dan lain-lain).
+- Agar galeri bisa dibuka anggota, atur akses album/folder menjadi **Siapa saja yang memiliki link**.
+- Tautan dibuka di tab baru. Aplikasi tidak menyematkan (embed) isi akun media sosial supaya tetap ringan dan tidak terblokir platform.
+- Jika menyimpan Pengaturan memunculkan pesan "Kolom tautan belum ada di database", berarti langkah 1 belum dijalankan.
+- Backup JSON di menu Pengaturan otomatis ikut menyimpan keempat tautan ini.
