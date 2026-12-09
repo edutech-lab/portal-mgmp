@@ -998,7 +998,7 @@ const ddmmyyyy = t => `${t.slice(8, 10)}${t.slice(5, 7)}${t.slice(0, 4)}`;
 function loginPanel() {
   const m = S.lm || 'masuk';
   if (m === 'ok') { const un = S.rg?.un; return `<div style="text-align:center;padding:8px 0 4px"><div class="cfi">${ic('check')}</div><h2>Pendaftaran Berhasil</h2><p class="sub" style="margin-bottom:18px">Akun Anda sudah tersimpan dan menunggu persetujuan admin MGMP. Anda baru dapat masuk setelah akun disetujui.</p>${un ? `<div class="crd" style="text-align:left"><div class="rw"><div><small>Username</small><code>${h(un)}</code></div></div><div class="rw"><div><small>Password</small><code>${h(un)}</code></div></div></div><p class="sub" style="margin:-4px 0 18px">Simpan data ini. Setelah masuk, Anda dapat mengganti password di menu Pengaturan.</p>` : ''}<button type="button" class="btn" style="width:100%" data-act="lm" data-m="masuk">Ke Halaman Masuk</button></div>` }
-  if (m === 'lupa') return `<div class="lgk"><button type="button" class="btn o sm" data-act="lm" data-m="masuk">‹ Kembali ke Masuk</button></div><form id="fp" autocomplete="off"><div class="lgi">${ic('lock')}</div><h2>Pulihkan Akun</h2><p class="sub">Masukkan tanggal lahir yang pernah Anda daftarkan sebagai anggota MGMP. Username dan password Anda akan ditampilkan.</p>
+  if (m === 'lupa') return `<div class="lgk"><button type="button" class="btn o sm" data-act="lm" data-m="masuk">‹ Kembali ke Masuk</button></div><form id="fq" autocomplete="off"><div class="lgi">${ic('lock')}</div><h2>Pulihkan Akun</h2><p class="sub">Masukkan tanggal lahir yang pernah Anda daftarkan sebagai anggota MGMP. Username dan password Anda akan ditampilkan.</p>
   <div class="f"><label>Tanggal Lahir Terdaftar *</label><input class="in" type="date" name="tanggal_lahir" required min="1940-01-01" max="${fmtD(new Date())}" autocomplete="off"></div>
   <button class="btn" style="width:100%;margin-top:8px">${ic('check')}Pulihkan Akun</button></form>
   <div class="lgh">${ic('info')}<span><b>Password dikembalikan ke bawaan.</b> Password akan diatur ulang sama dengan tanggal lahir (format HHBBTTTT). Setelah masuk, segera ganti di menu Pengaturan.</span></div>`;
@@ -1739,7 +1739,7 @@ FM.fr = async f => {
   }
   snd(1); S.rg = { un }; S.lm = 'ok'; loginView();
 };
-FM.fp = async f => {
+FM.fq = async f => {
   const tl = String(fd(f).tanggal_lahir || '').trim(), now = Date.now(); S.fa = S.fa || { n: 0, until: 0 };
   if (now < S.fa.until) throw new Error(`Terlalu banyak percobaan. Coba lagi dalam ${Math.ceil((S.fa.until - now) / 1000)} detik.`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(tl) || isNaN(new Date(tl).getTime()) || tl > fmtD(new Date()) || tl < '1940-01-01') throw new Error('Tanggal lahir tidak valid.');
