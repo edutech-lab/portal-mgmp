@@ -35,6 +35,8 @@
 .frame i:nth-child(4){right:0;bottom:0;border-width:0 3px 3px 0;border-radius:0 0 6px 0}
 .stage.ok .frame{color:#4ade80}.stage.bad .frame{color:#fbbf24}
 .stage.on.scan .frame:after{content:'';position:absolute;left:8%;right:8%;top:8%;height:2px;background:#22d3ee;box-shadow:0 0 12px #22d3ee;animation:scn2 2.2s ease-in-out infinite}
+/* presensi: sembunyikan titik wajah putih dan garis pindai biru */
+#dots,.stage.on.scan .frame:after{display:none}
 .stage #camPh{position:absolute;inset:27% 13% 17%;z-index:1;justify-content:center;margin:auto;text-align:center;color:#c6d5fa;max-width:none;padding:12px}
 .stage #camPh.hid{display:none}
 .stage #camPh.demo{inset:0;padding:0;justify-content:flex-end}
@@ -1648,6 +1650,11 @@ function nfBegin() {
   }, 150);
 }
 function sndSay(t) { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'id-ID'; speechSynthesis.cancel(); speechSynthesis.speak(u) } catch { } }
+// suara presensi berhasil (berkas rekaman); bila gagal diputar, pakai suara bawaan browser
+const vOk = new Audio('/sounds/presensi-berhasil.mp3'); vOk.preload = 'auto';
+// Browser HP (terutama iPhone) baru mengizinkan suara setelah layar disentuh: siapkan pada sentuhan pertama.
+document.addEventListener('click', () => { vOk.muted = true; vOk.play().then(() => { vOk.pause(); vOk.currentTime = 0; vOk.muted = false }).catch(() => { vOk.muted = false }) }, { once: true, capture: true });
+function sndOk(t) { vOk.muted = false; vOk.currentTime = 0; vOk.play().catch(() => sndSay(t)) }
 async function doPres(p, v, shot) {
   if (S.scb) return;
   S.scb = 1; const n = $('#pNote'); $$('.nfb').forEach(e => e.hidden = true); n.className = 'note g'; n.textContent = 'Menyimpan presensi...';
@@ -1666,7 +1673,7 @@ async function doPres(p, v, shot) {
       // Server memakai jam server, menghitung jarak, mencocokkan wajah, dan menentukan Hadir/Terlambat.
       await RPC('presensi_hadir', MA({ p_pertemuan: p.id, p_lat: S.pos.lat, p_lng: S.pos.lng, p_desc: desc, p_selfie: selfie }));
     }
-    snd(1); sndSay(`Presensi berhasil. Terima kasih, ${me.nama_lengkap.split(',')[0]}.`); toast('Presensi tersimpan'); stopMedia(); await loadAll(); go('presensi');
+    sndOk(`Presensi berhasil. Terima kasih, ${me.nama_lengkap.split(',')[0]}.`); toast('Presensi tersimpan'); stopMedia(); await loadAll(); go('presensi');
   } catch (e) { snd(0); S.perr = msg(e); S.perrT = Date.now() + 6000; toast(S.perr, 'er'); nfHide(); S.nfT0 = Date.now() + 4500 }
   finally { S.scb = 0; updPres() }
 }
