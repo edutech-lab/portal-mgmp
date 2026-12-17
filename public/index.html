@@ -800,6 +800,18 @@
  @media(prefers-reduced-motion:reduce){.dkr{transition:none}}
  @media(max-width:560px){.pnb{flex-wrap:wrap}.pnb .btn{margin-left:0;width:100%}}
  @media(min-width:861px){.lgw{zoom:.9}}
+/* Dashboard anggota di HP: kartu statistik diganti kartu tautan */
+.sts.sts-hp{display:none}
+@media(max-width:860px){
+  .sts.sts-dk,.sos-dk{display:none}
+  .sts.sts-hp{display:grid}
+  .sts-hp .st{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:16px;text-decoration:none;color:inherit;overflow-wrap:anywhere}
+  .sts-hp .st>div{flex:none;width:100%}
+  .sts-hp .st b{margin:0;font-size:14px;line-height:1.3}
+  .sts-hp .st .dkc{display:grid;margin:0}
+  .sts-hp a.st:active{transform:scale(.97)}
+  .sts-hp .st.off{opacity:.55}
+}
 }
 </style>
 
@@ -1219,10 +1231,17 @@ PG.dash = () => {
   const tk = topK(), kt = kSort().slice(0, 4);
   const hasD = Object.values(t).some(v => v), hasP = S.pertemuan.some(p => pSt(p) !== 'Terjadwal');
   return `${adm ? pendBanner() : ''}<div class="bnr"><div class="bt"><small><i></i>Tahun Ajaran ${h(S.set.tahun_ajaran)} • MGMP ${h(S.set.mapel)}</small><h2>${adm ? 'Selamat Bekerja, Administrator MGMP' : 'Selamat Berkolaborasi, ' + h(S.user.nama_lengkap)}.</h2><p>Satu portal bagi guru ${h(S.set.mapel)} Kota Bandar Lampung untuk berbagi media belajar, bahan ajar, video, E-Book hingga Augmented Reality, sekaligus berkolaborasi dalam kegiatan MGMP.</p></div><div class="bb2"><button class="btn ow" data-act="go" data-p="${adm ? 'rekap' : 'presensi'}">${ic(adm ? 'chart' : 'camera')}Presensi</button><button class="btn y" data-act="go" data-p="${adm ? 'pertemuan' : 'konten'}">${ic(adm ? 'calendar' : 'plus')}${adm ? 'Set Pertemuan' : 'Bagikan Media Ajar'}</button></div></div>
-  <div class="sts">${cards.map(c => `<div class="st st-${c[3]}"><div class="bb ${c[3]}">${ic(c[0])}</div><div><small>${c[1]}</small><b>${c[2]}</b><span class="${c[5] || ''}">${h(c[4])}</span></div></div>`).join('')}</div>
-  <div class="dxg dkg s1"><div class="cc"><div class="dxh"><div><h3 class="dxn">Pertemuan Mendatang</h3><p class="dxs">Jadwal, lokasi, dan seragam pertemuan MGMP terdekat</p></div><button type="button" class="dxl" data-act="go" data-p="${adm ? 'pertemuan' : 'presensi'}">${adm ? 'Kelola Semua' : 'Buka Presensi'} →</button></div>${ups.map(p => `<div class="dxu"><div class="dxt">${bg(pSt(p))}<b>${h(p.judul)}</b><span class="dxd">${p.tanggal}</span></div><p>${T5(p.jam_mulai)} - ${T5(p.jam_selesai)} WIB • ${h(p.tempat)} • Dresscode: ${h(p.dresscode || '-')}.</p></div>`).join('') || empty('Belum ada pertemuan terjadwal.')}</div></div>${dokSosial(adm)}
+  <div class="sts${adm ? "" : " sts-dk"}">${cards.map(c => `<div class="st st-${c[3]}"><div class="bb ${c[3]}">${ic(c[0])}</div><div><small>${c[1]}</small><b>${c[2]}</b><span class="${c[5] || ''}">${h(c[4])}</span></div></div>`).join('')}</div>${adm ? '' : kartuHP()}
+  <div class="dxg dkg s1"><div class="cc"><div class="dxh"><div><h3 class="dxn">Pertemuan Mendatang</h3><p class="dxs">Jadwal, lokasi, dan seragam pertemuan MGMP terdekat</p></div><button type="button" class="dxl" data-act="go" data-p="${adm ? 'pertemuan' : 'presensi'}">${adm ? 'Kelola Semua' : 'Buka Presensi'} →</button></div>${ups.map(p => `<div class="dxu"><div class="dxt">${bg(pSt(p))}<b>${h(p.judul)}</b><span class="dxd">${p.tanggal}</span></div><p>${T5(p.jam_mulai)} - ${T5(p.jam_selesai)} WIB • ${h(p.tempat)} • Dresscode: ${h(p.dresscode || '-')}.</p></div>`).join('') || empty('Belum ada pertemuan terjadwal.')}</div></div>${adm ? dokSosial(adm) : `<div class="sos-dk">${dokSosial(adm)}</div>`}
   <div class="dxg dkg s1"><div class="cc"><h3 class="dxn">Komposisi Media Pembelajaran</h3><p class="dxs">Jumlah media ajar per jenis</p><div class="dkm"><div><div class="dxb">${jl.map(([j, n]) => `<div><div><span>${h(j)}</span><b>${n} Media Ajar</b></div><i><u style="width:${Math.max(6, Math.round(n / jmax * 100))}%"></u></i></div>`).join('') || empty('Belum ada media ajar.')}</div></div><div><h4 class="dxk">Kontributor Media Ajar Teratas:</h4>${tk.slice(0, 3).map(x => `<div class="dxr"><b>${h(x.nama)}</b><em>${x.n}</em></div>`).join('') || empty('Belum ada media ajar dari anggota.')}</div></div></div></div>`;
 };
+// Kartu tautan khusus tampilan HP untuk anggota (menggantikan 4 kartu statistik).
+function kartuHP() {
+  return `<div class="sts sts-hp">${SOC_KEYS.map(k => {
+    const o = SOC[k], u = safeUrl(S.set[k]), isi = `<i class="dkc ${o.cls}">${ic(o.ikon)}</i><div><b>${o.nama}</b><span>${u ? h(handleOf(k, u) || 'Buka ' + (k === 'link_galeri_dokumentasi' ? 'galeri' : 'kanal')) : 'Belum diatur'}</span></div>`;
+    return u ? `<a class="st" href="${h(u)}" target="_blank" rel="noopener noreferrer" aria-label="Buka ${o.nama} di tab baru">${isi}</a>` : `<div class="st off" aria-disabled="true">${isi}</div>`;
+  }).join('')}</div>`;
+}
 // Kartu "Media Sosial" + "Galeri Dokumentasi" di Dashboard. Anggota tidak melihat apa pun bila belum ada tautan.
 function dokSosial(adm) {
   const ls = tautan(), gl = ls.find(x => x.k === 'link_galeri_dokumentasi'), sos = ls.filter(x => x !== gl);
