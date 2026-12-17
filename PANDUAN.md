@@ -30,6 +30,8 @@ Supabase -> Authentication -> URL Configuration: isi **Site URL** dengan alamat 
 (mis. `https://portal-mgmp.vercel.app` atau domain sekolah) dan tambahkan di **Redirect URLs**.
 Versi ini menambah 4 kolom tautan pada tabel `pengaturan`: jalankan `supabase/migrasi-tautan-media-sosial.sql` sekali di SQL Editor (lihat bagian 10).
 
+**Urutan SQL (instalasi baru):** `setup-supabase awal.sql` -> `migrasi-pendaftaran-akun.sql` -> `migrasi-baca-wajah.sql` -> `migrasi-tautan-media-sosial.sql` -> **`migrasi-keamanan-server.sql` (terakhir, wajib)**. Lihat bagian 11.
+
 ## 4. Domain sekolah (opsional)
 Vercel -> Project -> Settings -> Domains -> tambahkan `mgmp.smpn1-bandarlampung.sch.id`,
 lalu buat record DNS (CNAME) sesuai instruksi Vercel.
@@ -102,10 +104,9 @@ ditampilkan. Pada saat itu password diatur ulang menjadi tanggal lahir (HHBBTTTT
 
 **Catatan keamanan:**
 - Username anggota otomatis berupa angka tanggal lahir, jadi tidak pernah berisi `@` dan tidak bisa menjadi `admin`.
-- Karena username dan password awal sama dengan tanggal lahir, siapa pun yang tahu tanggal lahir seorang anggota dapat menebak akunnya, dan menu Lupa password juga hanya meminta tanggal lahir. Anjurkan anggota mengganti password di menu Pengaturan setelah masuk.
+- Karena username dan password awal sama dengan tanggal lahir, siapa pun yang tahu tanggal lahir seorang anggota dapat menebak akunnya. Menu Lupa password kini meminta tanggal lahir DAN tempat lahir yang terdaftar. Anjurkan anggota mengganti password di menu Pengaturan setelah masuk.
 - Pendaftaran tidak memakai Supabase Authentication, sehingga tidak ada pendaftar yang bisa menjadi Admin.
-- Aplikasi ini (sejak versi sebelumnya) menyimpan password anggota apa adanya di tabel `anggota`. Itu bukan praktik aman;
-  pertimbangkan migrasi login anggota ke Supabase Auth atau Edge Function pada pembaruan berikutnya.
+- Password anggota masih disimpan apa adanya di tabel `anggota` (sesuai permintaan, agar admin bisa melihat dan mengatur ulang). Sejak v3.3 kolom itu tidak bisa dibaca pengunjung maupun anggota lain, hanya admin. Bila nanti ingin lebih aman, password dapat diubah menjadi hash.
 
 ## 10. Media Sosial & Galeri Dokumentasi di Dashboard
 Dashboard menampilkan kartu **Media Sosial MGMP** (YouTube, TikTok, Instagram) dan **Galeri Dokumentasi**.
@@ -124,3 +125,30 @@ anggota tidak melihat kartu itu dan Admin melihat tombol **Atur Tautan**.
 - Tautan dibuka di tab baru. Aplikasi tidak menyematkan (embed) isi akun media sosial supaya tetap ringan dan tidak terblokir platform.
 - Jika menyimpan Pengaturan memunculkan pesan "Kolom tautan belum ada di database", berarti langkah 1 belum dijalankan.
 - Backup JSON di menu Pengaturan otomatis ikut menyimpan keempat tautan ini.
+
+## 11. Keamanan server (v3.3) - WAJIB dijalankan
+
+Sebelum v3.3, pemeriksaan presensi (jam, lokasi, wajah, status Hadir/Terlambat) dan hak akses dilakukan di HP,
+dan database membuka semua tabel untuk siapa pun yang memegang kunci publik di halaman (termasuk password anggota).
+Sejak v3.3 keputusan diambil oleh server.
+
+**Langkah:**
+1. Supabase -> Authentication -> Users: hapus akun yang bukan milik Anda (jika ada).
+2. Supabase -> Authentication -> Sign In / Providers: matikan **Allow new users to sign up** (admin dibuat manual).
+3. Supabase -> SQL Editor -> jalankan `supabase/migrasi-keamanan-server.sql`. Hasil terakhirnya menampilkan daftar email admin; pastikan hanya akun Anda.
+4. Deploy `index.html` v3.3 (urutannya: SQL dulu, lalu aplikasi). Anggota yang sedang masuk akan diminta masuk ulang sekali.
+5. Admin baru: tambahkan di Authentication > Users, lalu jalankan `insert into public.admin_users (user_id) select id from auth.users where email = 'email-admin@contoh.com';`
+
+**Yang kini dijaga server:**
+- Presensi dibuka 30 menit sebelum jam mulai sampai jam selesai, memakai jam server (WIB), bukan jam HP.
+- Jarak ke lokasi dihitung server dari koordinat yang dikirim; di luar radius ditolak.
+- Kecocokan wajah dihitung server. Data wajah tersimpan tidak pernah dikirim ke HP.
+- Status Hadir/Terlambat ditentukan server dari toleransi pertemuan. Satu presensi per anggota per pertemuan.
+- Anggota hanya bisa membaca/mengubah data miliknya (presensi, ketidakhadiran, media ajar, foto, password). Ketidakhadiran yang sudah disetujui tidak bisa diubah anggota.
+- Login anggota memakai token sesi acak (berlaku 30 hari, dicabut saat keluar atau lupa password). Percobaan salah dibatasi 8 kali per 10 menit per username.
+- Hanya akun di tabel `admin_users` yang punya akses admin.
+- Foto/selfie hanya bisa ditambah (tidak bisa menimpa atau menghapus file orang lain).
+
+**Batas yang tidak bisa dihapus sepenuhnya:** koordinat GPS tetap berasal dari HP (aplikasi *fake GPS* masih bisa memalsukannya), dan
+pengenalan wajah tanpa deteksi kehidupan bisa dikelabui foto/hasil rekaman. Server hanya memastikan manipulasi yang mudah (ubah jam, ubah
+kode di browser, kirim data langsung ke database) tidak lagi berhasil. Untuk presensi yang lebih ketat, pasang pengawas atau tambahkan kode pertemuan yang diumumkan di lokasi.

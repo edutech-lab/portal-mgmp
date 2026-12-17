@@ -13,7 +13,50 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Portal MGMP">
-<style>html,body{margin:0;padding:0;height:100%;background:#f8fafc;overscroll-behavior:none}</style>
+<style>html,body{margin:0;padding:0;height:100%;background:#f8fafc;overscroll-behavior:none}.nfo{position:absolute;inset:0;z-index:5;background:#0b1b3f;overflow:hidden}
+.nfo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.nfo .nfn{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,12,50,.72);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;line-height:1}
+.nfo .nfc{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 12px;background:linear-gradient(0deg,rgba(0,12,50,.88),rgba(0,12,50,0));display:flex;flex-direction:column;align-items:center;gap:9px;color:#fff;font-size:13px;font-weight:700}
+.nfo .nfp{width:70%;max-width:260px;height:4px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}
+.nfo .nfp i{display:block;height:100%;background:#22c55e;animation:nfp 3s linear forwards}
+.nfo.hitung{background:transparent;pointer-events:none}
+.nfo .nfk{font-size:46px;line-height:1;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.nfo .nfb{display:flex;gap:8px;flex-wrap:nowrap;justify-content:center;margin-top:2px}
+#camPh{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:300px;font-size:12.5px;line-height:1.5}
+#camPh .spn{width:30px;height:30px;border-width:3px;border-color:rgba(255,255,255,.25);border-top-color:#22d3ee}
+.stage{position:relative;height:clamp(460px,calc(100vh - 200px),700px);border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#1b3f8a,#071536 75%);color:#fff}
+.stage video,#dots{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#dots{z-index:2;pointer-events:none;fill:#fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.5))}
+.frame{position:absolute;left:13%;right:13%;top:max(27%,112px);bottom:14%;z-index:2;pointer-events:none;color:#fff;transition:color .2s}
+.frame i{position:absolute;width:44px;height:44px;border:0 solid currentColor}
+.frame i:nth-child(1){left:0;top:0;border-width:3px 0 0 3px;border-radius:6px 0 0 0}
+.frame i:nth-child(2){right:0;top:0;border-width:3px 3px 0 0;border-radius:0 6px 0 0}
+.frame i:nth-child(3){left:0;bottom:0;border-width:0 0 3px 3px;border-radius:0 0 0 6px}
+.frame i:nth-child(4){right:0;bottom:0;border-width:0 3px 3px 0;border-radius:0 0 6px 0}
+.stage.ok .frame{color:#4ade80}.stage.bad .frame{color:#fbbf24}
+.stage.on.scan .frame:after{content:'';position:absolute;left:8%;right:8%;top:8%;height:2px;background:#22d3ee;box-shadow:0 0 12px #22d3ee;animation:scn2 2.2s ease-in-out infinite}
+.stage #camPh{position:absolute;inset:27% 13% 17%;z-index:1;justify-content:center;margin:auto;text-align:center;color:#c6d5fa;max-width:none;padding:12px}
+.stage #camPh.hid{display:none}
+.stage #camPh.demo{inset:0;padding:0;justify-content:flex-end}
+.stage #camPh.demo svg{width:100%;height:100%;fill:#4f6fb8;opacity:.6}
+.stage #camPh.demo{display:block}
+.st-top{position:absolute;left:0;right:0;top:0;z-index:4;padding:16px 56px 34px;text-align:center;background:linear-gradient(180deg,rgba(4,14,40,.8),rgba(4,14,40,0));pointer-events:none}
+.st-back{position:absolute;left:12px;top:14px;width:44px;height:44px;border-radius:12px;border:0;background:rgba(4,14,40,.45);color:#fff;display:grid;place-items:center;pointer-events:auto;cursor:pointer}
+.st-time{display:flex;gap:8px;align-items:center;justify-content:center;font-size:26px;line-height:1.3}.st-time b{font-weight:700;font-variant-numeric:tabular-nums}.st-time span{font-size:14px;font-weight:600}
+.st-date{font-size:12.5px;color:#dbe5ff}
+.stage .hud{position:static;display:block;margin-top:6px;font-size:13px;font-weight:600;line-height:1.4}.stage .hud.hid{display:none}
+.stage .hud.ok{color:#86efac}.stage .hud.bad{color:#fcd34d}
+.stage .nfo{z-index:6}@media(max-width:900px){.stage .nfo .nfc{padding-bottom:36px}}
+.stage{height:clamp(320px,calc(100vh - 300px),720px);height:clamp(320px,calc(100dvh - 300px),720px);border-radius:0}
+.st-top{padding-top:calc(16px + var(--sat))}.st-back{top:calc(14px + var(--sat))}
+.ps{display:grid;grid-template-columns:minmax(300px,430px) minmax(0,1fr);gap:16px;align-items:start;max-width:1040px;margin:0 auto}
+.side2{display:flex;flex-direction:column;gap:12px;min-width:0}
+.nfo .nfb .btn{padding:9px 12px}.nfo .nfb .g{background:#16a34a}.nfo .nfb .o{background:#fff;color:#0b1b3f}
+.note{margin:10px 0;padding:10px 12px;border-radius:10px;border-left:4px solid #1d4ed8;background:#eff6ff;color:#1e40af;font-size:12.5px;font-weight:600}
+.note.r{background:#fee2e2;color:#b91c1c;border-color:#dc2626}.note.g{background:#dcfce7;color:#15803d;border-color:#16a34a}
+#pmap{height:200px;border-radius:12px;z-index:0}
+@media(max-width:900px){.ps{display:block}.side2{margin-top:12px}.stage{height:clamp(420px,66vh,620px)!important}}
+</style>
 </head>
 <body>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -538,89 +581,99 @@
  .crd small{display:block;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
  .crd code{display:block;margin-top:2px;font-size:20px;font-weight:800;letter-spacing:1px;color:#0f172a;font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
  &[data-theme="dark"]{
-  .iw:focus-within>.ic{color:#06b6d4}
-  .lgh{background:#05080f;border-color:#252a33;color:#94a3b8}.lgh .ic{color:#06b6d4}.lgh b{color:#f1f5f9}
-  .lgh code,.crd code{background:#141821;color:#f1f5f9}.crd{background:#05080f;border-color:#252a33}.crd .rw+.rw{border-color:#252a33}.lnk{color:#06b6d4}.lgdv:before,.lgdv:after{background:#252a33}.lgreg{color:#94a3b8}.lgi{background:rgba(6,182,212,.15);color:#06b6d4}
-  color-scheme:dark;background:#04060c;color:#e2e8f0;--b1:#06b6d4;--b2:#f1f5f9;--mu:#94a3b8;--bd:#252a33;
-  .thm{background:#141821;color:#fbbf24}
+  .iw:focus-within>.ic{color:#00f0ff}
+  .lgh{background:#060912;border-color:#1b2436;color:#93a3bd}.lgh .ic{color:#00f0ff}.lgh b{color:#f3f7fd}
+  .lgh code,.crd code{background:#111827;color:#f3f7fd}.crd{background:#060912;border-color:#1b2436}.crd .rw+.rw{border-color:#1b2436}.lnk{color:#00f0ff}.lgdv:before,.lgdv:after{background:#1b2436}.lgreg{color:#93a3bd}.lgi{background:rgba(0,240,255,.15);color:#00f0ff}
+  color-scheme:dark;background:#02040a;color:#f3f7fd;--b1:#00f0ff;--b2:#f3f7fd;--mu:#93a3bd;--bd:#1b2436;
+  .thm{background:#111827;color:#fbbf24}
   .thm .sun{display:block}.thm .moon{display:none}
-  .lgt{background:#141821;box-shadow:0 2px 10px rgba(0,0,0,.5)}
-  .app,.ct{background:#04060c}
-  .sb,.hd,.ft,.ft.m{background:#02040a;border-color:#252a33}
-  .sb{border-right:1px solid #252a33}
-  .hd{border-bottom:1px solid #252a33;color:#f1f5f9}
-  .hd small{color:#94a3b8}
-  .hd .lo{background:#141821;color:#e2e8f0}
-  .br{border-bottom-color:#252a33}
-  .br b,.sbu .nm b,.ft b{color:#f1f5f9}
-  .br i,.ft{color:#94a3b8}
-  .ft{border-top:1px solid #252a33}
-  .nv a{color:#cbd5e1}.nv a .ic{color:#94a3b8}
-  .nv a:hover{background:#141821}
-  .nv a.on{background:linear-gradient(90deg,#0284c7,#06b6d4);color:#fff;box-shadow:0 0 18px rgba(6,182,212,.35)}
+  .lgt{background:#111827;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .app,.ct{background:#02040a}
+  .sb,.hd,.ft,.ft.m{background:#02040a;border-color:#1b2436}
+  .sb{border-right:1px solid #1b2436}
+  .hd{border-bottom:1px solid #1b2436;color:#f3f7fd}
+  .hd small{color:#93a3bd}
+  .hd .lo{background:#111827;color:#f3f7fd}
+  .br{border-bottom-color:#1b2436}
+  .br b,.sbu .nm b,.ft b{color:#f3f7fd}
+  .br i,.ft{color:#93a3bd}
+  .ft{border-top:1px solid #1b2436}
+  .nv a{color:#c3cee2}.nv a .ic{color:#93a3bd}
+  .nv a:hover{background:#111827}
+  .nv a.on{background:linear-gradient(90deg,#00b8ff,#00f0ff);color:#fff;box-shadow:0 0 18px rgba(0,240,255,.35)}
   .nv a.on .ic{color:#fff}
-  .sbu{border-top-color:#252a33}
-  .sbu .nm small{color:#06b6d4}
+  .sbu{border-top-color:#1b2436}
+  .sbu .nm small{color:#00f0ff}
   .sbu .pw2{background:rgba(239,68,68,.15);color:#f87171}
-  .av,.sbu .av{background:#082f3d;color:#06b6d4}
-  .cc,.st,.kc,.pop,.mb,.cfb{background:#080b13;border-color:#252a33;color:#e2e8f0}
-  .cc h3,.dxn,.dxk,.dxt b,.dxr,.st b,.mh,.cfb h3,.kc h4,.kc .kw b{color:#f1f5f9}
-  .cc h3 .ic,.it .ib{background:rgba(6,182,212,.15);color:#06b6d4}
-  .st small,.st span:not(.bb),.dxs,.dxu p,.em{color:#94a3b8}
+  .av,.sbu .av{background:#082f3d;color:#00f0ff}
+  .cc,.st,.kc,.pop,.mb,.cfb{background:#0a0e18;border-color:#1b2436;color:#f3f7fd}
+  .cc h3,.dxn,.dxk,.dxt b,.dxr,.st b,.mh,.cfb h3,.kc h4,.kc .kw b{color:#f3f7fd}
+  .cc h3 .ic,.it .ib{background:rgba(0,240,255,.15);color:#00f0ff}
+  .st small,.st span:not(.bb),.dxs,.dxu p,.em{color:#93a3bd}
   .st span.ok{color:#34d399}
-  .st-b{background:rgba(6,182,212,.14);border-color:rgba(6,182,212,.4)}
-  .st-g,.st-p,.st-y,.st-c,.st-r{background:#080b13;border-color:#252a33}
-  .bb.b{background:rgba(6,182,212,.15);color:#06b6d4}
+  .st-b{background:rgba(0,240,255,.14);border-color:rgba(0,240,255,.4)}
+  .st-g,.st-p,.st-y,.st-c,.st-r{background:#0a0e18;border-color:#1b2436}
+  .bb.b{background:rgba(0,240,255,.15);color:#00f0ff}
   .bb.g{background:rgba(16,185,129,.18);color:#34d399}
   .bb.p{background:rgba(20,184,166,.18);color:#2dd4bf}
   .bb.y{background:rgba(245,158,11,.18);color:#fbbf24}
   .bb.c{background:rgba(56,189,248,.18);color:#38bdf8}
   .bb.r{background:rgba(239,68,68,.18);color:#f87171}
-  .dxl,.dxb b,.dxr em{color:#06b6d4}
-  .dxr em{background:rgba(6,182,212,.15)}
-  .dxu,.dxr,.it{background:#05080f;border-color:#252a33}
-  .dxd{background:#080b13;border-color:#2c313b;color:#cbd5e1}
-  .dxb>div>div{color:#e2e8f0}
-  .dxb i{background:#141821}
-  .dxb u{background:linear-gradient(90deg,#0284c7,#06b6d4)}
-  .bnr,.gh{background:linear-gradient(100deg,#075985 0%,#0284c7 55%,#06a9c9 100%);box-shadow:0 20px 40px -14px rgba(2,132,199,.45)}
+  .dxl,.dxb b,.dxr em{color:#00f0ff}
+  .dxr em{background:rgba(0,240,255,.15)}
+  .dxu,.dxr,.it{background:#060912;border-color:#1b2436}
+  .dxd{background:#0a0e18;border-color:#263249;color:#c3cee2}
+  .dxb>div>div{color:#f3f7fd}
+  .dxb i{background:#111827}
+  .dxb u{background:linear-gradient(90deg,#00b8ff,#00f0ff)}
+  .bnr,.gh{background:linear-gradient(100deg,#075985 0%,#00b8ff 55%,#06a9c9 100%);box-shadow:0 20px 40px -14px rgba(2,132,199,.45)}
   .bt small i{background:#67e8f9}
   .bb2 .btn.ow{background:#fff;color:#0369a1}
-  .btn{background:linear-gradient(90deg,#0284c7,#06b6d4);color:#fff}
+  .btn{background:linear-gradient(90deg,#00b8ff,#00f0ff);color:#fff}
   .btn.y,.bnr .btn.y{background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff}
-  .btn.o{background:#080b13;color:#06b6d4;border:1px solid rgba(6,182,212,.45)}
+  .btn.o{background:#0a0e18;color:#00f0ff;border:1px solid rgba(0,240,255,.45)}
   .btn.r{background:rgba(239,68,68,.15);color:#f87171}
-  .in,input,select,textarea{background:#05080f;border-color:#2c313b;color:#e2e8f0}
-  .in:focus{border-color:#06b6d4;box-shadow:0 0 0 3px rgba(6,182,212,.18)}
+  .in,input,select,textarea{background:#060912;border-color:#263249;color:#f3f7fd}
+  .in:focus{border-color:#00f0ff;box-shadow:0 0 0 3px rgba(0,240,255,.18)}
   .in::placeholder,input::placeholder,textarea::placeholder{color:#64748b}
-  .tbw th{background:#05080f;color:#94a3b8;border-color:#252a33}
-  .tbw td{border-color:#252a33;color:#e2e8f0}
-  .tbw tr:hover td{background:#05080f}
+  .tbw th{background:#060912;color:#93a3bd;border-color:#1b2436}
+  .tbw td{border-color:#1b2436;color:#f3f7fd}
+  .tbw tr:hover td{background:#060912}
   .bd.ok{background:rgba(16,185,129,.18);color:#34d399}
   .bd.wn{background:rgba(245,158,11,.18);color:#fbbf24}
   .bd.er{background:rgba(239,68,68,.18);color:#f87171}
-  .bd.bi{background:rgba(6,182,212,.15);color:#06b6d4}
-  .bd.mu{background:#141821;color:#94a3b8}
-  .dt{background:linear-gradient(135deg,#0284c7,#0e7490)}
-  .jc button.on{background:linear-gradient(90deg,#0284c7,#06b6d4)}
+  .bd.bi{background:rgba(0,240,255,.15);color:#00f0ff}
+  .bd.mu{background:#111827;color:#93a3bd}
+  .dt{background:linear-gradient(135deg,#00b8ff,#0e7490)}
+  .jc button.on{background:linear-gradient(90deg,#00b8ff,#00f0ff)}
   .mdl,.cfm{background:rgba(0,0,0,.78)}
-  .mh{border-bottom-color:#252a33}
-  .cfb{border-top-color:#06b6d4}
-  #ld{background:rgba(2,4,10,.85);color:#e2e8f0}
-  .pop a{color:#e2e8f0}
-  .bn{background:rgba(2,4,10,.96);border-color:#252a33}
-  .bn a{color:#94a3b8}
-  .bn a.on{background:linear-gradient(90deg,#0284c7,#06b6d4);color:#fff}
+  .mh{border-bottom-color:#1b2436}
+  .cfb{border-top-color:#00f0ff}
+  #ld{background:rgba(2,4,10,.85);color:#f3f7fd}
+  .pop a{color:#f3f7fd}
+  .bn{background:rgba(2,4,10,.96);border-color:#1b2436}
+  .bn a{color:#93a3bd}
+  .bn a.on{background:linear-gradient(90deg,#00b8ff,#00f0ff);color:#fff}
   .kd{background:linear-gradient(135deg,#075985 0%,#0b3a5c 100%)}
-  .lgn{background:linear-gradient(180deg,#04060c,#02040a)}
-  .lgw{background:#080b13;border-color:#252a33;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
-  .lgl{background:linear-gradient(150deg,#075985 0%,#0284c7 55%,#06a9c9 100%)}
-  .lgr{background:#080b13;color:#e2e8f0}
-  .lgr h2{color:#f1f5f9}.lgr .sub{color:#94a3b8}.lgr .f label{color:#cbd5e1}
-  .seg{background:#05080f}.seg button{color:#94a3b8}.seg button.on{background:#141821;color:#06b6d4}
-  .pvx{background:#05080f;border-color:#252a33;color:#cbd5e1}
-  .lgr form>.btn{background:linear-gradient(90deg,#0284c7,#06b6d4);box-shadow:0 10px 20px -6px rgba(6,182,212,.5)}
- }
+  .lgn{background:linear-gradient(180deg,#02040a,#02040a)}
+  .lgw{background:#0a0e18;border-color:#1b2436;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+  .lgl{background:linear-gradient(150deg,#075985 0%,#00b8ff 55%,#06a9c9 100%)}
+  .lgr{background:#0a0e18;color:#f3f7fd}
+  .lgr h2{color:#f3f7fd}.lgr .sub{color:#93a3bd}.lgr .f label{color:#c3cee2}
+  .seg{background:#060912}.seg button{color:#93a3bd}.seg button.on{background:#111827;color:#00f0ff}
+  .pvx{background:#060912;border-color:#1b2436;color:#c3cee2}
+  .lgr form>.btn{background:linear-gradient(90deg,#00b8ff,#00f0ff);box-shadow:0 10px 20px -6px rgba(0,240,255,.5)}
+   /* aksen neon seperti Presensi GTK: teks gelap di atas cyan */
+  .btn,.nv a.on,.bn a.on,.jc button.on{background:linear-gradient(135deg,#00b8ff,#00f0ff);color:#00141a;box-shadow:0 0 16px rgba(0,240,255,.45)}
+  .nv a.on .ic{color:#00141a}
+  .btn.y,.bnr .btn.y{background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;box-shadow:none}
+  .btn.o,.nfo .nfb .o{background:#0d1321;color:#f3f7fd;border:1px solid #263249;box-shadow:none}
+  .btn.r{background:rgba(239,68,68,.15);color:#f87171;box-shadow:none}
+  .nfo .nfb .g{background:#22e584;color:#00190c}
+  .bnr,.gh{background:linear-gradient(120deg,#05588a,#0087c4 50%,#00d5e6);border:1px solid #00e5ff;box-shadow:0 0 26px rgba(0,229,255,.25)}
+  #pDist .bd{background:#111827!important;color:#f3f7fd!important}
+  .note{background:#0d1a33;color:#9cc7ff}.note.r{background:#2a0d12;color:#ff9aa2}.note.g{background:#08231a;color:#6ff0b0}
+}
  @media(max-width:860px){
   .hd{height:60px;padding:0 14px}
   .hd .usr{display:flex}.hd .lo{display:flex;background:#f1f5f9;color:#0f172a}
@@ -730,19 +783,19 @@
  .dkf .dxs{line-height:1.55;margin-bottom:18px}
  .dkb{height:44px;padding:0 18px;margin-top:auto}
  .dkh{margin-top:10px;font-size:12px;color:#64748b;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- &[data-theme="dark"] .skh{border-top-color:#252a33}
- &[data-theme="dark"] .skh h4{color:#f1f5f9}
- &[data-theme="dark"] .dkr{background:#05080f;border-color:#252a33;color:#f1f5f9}
- &[data-theme="dark"] .dkr:hover{background:#080b13;border-color:#06b6d4}
- &[data-theme="dark"] .dkr:focus-visible,&[data-theme="dark"] .dkb:focus-visible{outline-color:#06b6d4}
- &[data-theme="dark"] .dkt b{color:#f1f5f9}
- &[data-theme="dark"] .dkt small,&[data-theme="dark"] .dkh{color:#94a3b8}
+ &[data-theme="dark"] .skh{border-top-color:#1b2436}
+ &[data-theme="dark"] .skh h4{color:#f3f7fd}
+ &[data-theme="dark"] .dkr{background:#060912;border-color:#1b2436;color:#f3f7fd}
+ &[data-theme="dark"] .dkr:hover{background:#0a0e18;border-color:#00f0ff}
+ &[data-theme="dark"] .dkr:focus-visible,&[data-theme="dark"] .dkb:focus-visible{outline-color:#00f0ff}
+ &[data-theme="dark"] .dkt b{color:#f3f7fd}
+ &[data-theme="dark"] .dkt small,&[data-theme="dark"] .dkh{color:#93a3bd}
  &[data-theme="dark"] .dke{color:#64748b}
- &[data-theme="dark"] .dkr:hover .dke{color:#06b6d4}
+ &[data-theme="dark"] .dkr:hover .dke{color:#00f0ff}
  &[data-theme="dark"] .dkc.yt{background:rgba(239,68,68,.16);color:#f87171}
- &[data-theme="dark"] .dkc.tt{background:#141821;color:#e2e8f0}
+ &[data-theme="dark"] .dkc.tt{background:#111827;color:#f3f7fd}
  &[data-theme="dark"] .dkc.ig{background:rgba(236,72,153,.16);color:#f472b6}
- &[data-theme="dark"] .dkc.gl{background:rgba(6,182,212,.15);color:#06b6d4}
+ &[data-theme="dark"] .dkc.gl{background:rgba(0,240,255,.15);color:#00f0ff}
  @media(max-width:860px){.dkg.s1 .dkl{grid-template-columns:1fr}.dkm{grid-template-columns:1fr}.dkm .dxk{margin-top:22px}}
  @media(prefers-reduced-motion:reduce){.dkr{transition:none}}
  @media(max-width:560px){.pnb{flex-wrap:wrap}.pnb .btn{margin-left:0;width:100%}}
@@ -798,7 +851,7 @@ const slug = s => String(s).split(',')[0].toLowerCase().normalize('NFD').replace
 const dist = (a, b, c, d) => { const R = 6371000, r = x => x * Math.PI / 180, dl = r(c - a), dn = r(d - b), x = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)) };
 const uid = () => crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random());
 const fd = f => Object.fromEntries(new FormData(f));
-const msg = e => { const m = e?.message || String(e); if (/duplicate|unique|sudah dipakai/i.test(m) && !/Kode anggota atau username/.test(m)) return 'Data duplikat: kode anggota atau username sudah dipakai.'; if (/row-level|permission denied/i.test(m)) return 'Akses ditolak database. Jalankan ulang SQL (RLS) di Supabase.'; if (/failed to fetch|networkerror/i.test(m)) return 'Koneksi internet bermasalah. Coba lagi.'; return m };
+const msg = e => { const m = e?.message || String(e); if (/duplicate|unique|sudah dipakai/i.test(m) && !/Kode anggota atau username/.test(m)) return 'Data duplikat: kode anggota atau username sudah dipakai.'; if (/row-level|permission denied/i.test(m)) return 'Akses ditolak. Masuk ulang, atau hubungi admin jika masalah berlanjut.'; if (/failed to fetch|networkerror/i.test(m)) return 'Koneksi internet bermasalah. Coba lagi.'; return m };
 const root = $('#mgmpRoot'), app = $('#mgmpApp');
 const THEME_KEY = 'mgmp_tema';
 const setTheme = t => { app.dataset.theme = t; document.documentElement.style.colorScheme = t; document.body.style.background = t === 'dark' ? '#04060c' : '#f8fafc'; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#02040a' : '#1d4ed8'; try { localStorage.setItem(THEME_KEY, t) } catch (e) { } };
@@ -878,6 +931,23 @@ const DB = {
   }
 };
 
+// ---------- sesi anggota & panggilan fungsi server ----------
+// Anggota TIDAK mengakses tabel langsung. Semua aksi lewat fungsi server (RPC) dengan token sesi acak;
+// server yang memutuskan sah/tidaknya (jam server, jarak, wajah, kepemilikan data).
+const TOK_KEY = 'mgmp_tok';
+const tok = () => { try { return localStorage.getItem(TOK_KEY) || '' } catch { return '' } };
+const setTok = t => { try { t ? localStorage.setItem(TOK_KEY, t) : localStorage.removeItem(TOK_KEY); localStorage.removeItem('mgmp_uid') } catch { } };
+const RPC = async (fn, args = {}) => {
+  const { data, error } = await sb.rpc(fn, args);
+  if (error) {
+    if (/SESI_BERAKHIR/.test(error.message || '')) { setTok(''); S.user = null; S.role = null; try { bkOff() } catch { } loginView(); throw new Error('Sesi Anda berakhir. Silakan masuk lagi.') }
+    throw new Error(String(error.message || error).replace(/\s*\[[A-Z_]+\]\s*$/, ''));
+  }
+  return data;
+};
+const MA = a => ({ p_token: tok(), ...a }); // argumen fungsi anggota + token
+const memberServer = () => !IS_PREVIEW && S.role !== 'admin';
+
 // ---------- state ----------
 const S = { user: null, role: null, page: 'dash', set: { ...DEF }, anggota: [], pertemuan: [], presensi: [], izin: [], konten: [], gf: { jenis: '', mapel: '', kelas: '' }, ch: [], sel: '', mode: 'qr', stream: null, geo: null, tm: null, map: null, put: null };
 const NAV = {
@@ -908,7 +978,7 @@ function confirmBox({ title, msg, ok = 'Ya', cancel = 'Batal', danger = false, i
   });
 }
 function closeM() { if (S.map) { S.map.remove(); S.map = null } S.put = null; S.mk = null; $$('.mdl').forEach(e => e.remove()); if (S.page !== 'presensi') stopMedia() }
-function stopMedia() { S.stream?.getTracks().forEach(t => t.stop()); S.stream = null; if (S.geo != null) { navigator.geolocation.clearWatch(S.geo); S.geo = null } clearTimeout(S.gr); clearTimeout(S.gt); S.gr = S.gt = null; clearInterval(S.tm); S.tm = null; clearTimeout(S.sc); S.sc = null; S.scn = (S.scn || 0) + 1; S.scb = 0; S.sm = '' }
+function stopMedia() { S.stream?.getTracks().forEach(t => t.stop()); S.stream = null; if (S.geo != null) { navigator.geolocation.clearWatch(S.geo); S.geo = null } clearTimeout(S.gr); clearTimeout(S.gt); S.gr = S.gt = null; clearInterval(S.tm); S.tm = null; clearTimeout(S.sc); S.sc = null; S.scn = (S.scn || 0) + 1; S.scb = 0; S.sm = ''; clearInterval(S.nfIv); S.nf = null; S.camBusy = false; if (S.pmap) { S.pmap.remove(); S.pmap = null; S.um = null } }
 
 // ---------- suara ----------
 function snd(ok) {
@@ -923,7 +993,7 @@ const toBlob = (file, max = 480) => new Promise((res, rej) => { const im = new I
 const b2url = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b) });
 async function upFile(bucket, path, blob) {
   if (IS_PREVIEW) return b2url(blob);
-  const { error } = await sb.storage.from(bucket).upload(path, blob, { upsert: true, contentType: blob.type || 'image/jpeg' }); if (error) throw error;
+  const { error } = await sb.storage.from(bucket).upload(path, blob, { upsert: S.role === 'admin', contentType: blob.type || 'image/jpeg' }); if (error) throw error;
   return sb.storage.from(bucket).getPublicUrl(path).data.publicUrl + '?v=' + Date.now();
 }
 let faceReady = null;
@@ -936,6 +1006,8 @@ async function cam(v) {
   if (!v.isConnected) { st.getTracks().forEach(t => t.stop()); return }
   S.stream = st; v.srcObject = st; await v.play().catch(() => { });
 }
+
+const saveFace = ds => IS_PREVIEW ? DB.set('anggota', S.user.id, { face_descriptor: ds }) : RPC('simpan_wajah', MA({ p_desc: Array.from(ds) }));
 
 // ---------- hitung status ----------
 const ST = ['Hadir', 'Terlambat', 'Izin', 'Alpa'], COL = { Hadir: '#1d4ed8', Terlambat: '#f59e0b', Izin: '#818cf8', Alpa: '#ef4444' };
@@ -979,6 +1051,14 @@ const tautan = () => SOC_KEYS.map(k => ({ k, u: safeUrl(S.set[k]) })).filter(x =
 
 // ---------- muat data ----------
 async function loadAll() {
+  if (memberServer()) {
+    const r = await RPC('muat_anggota', MA({}));
+    S.set = { ...DEF, ...(r.pengaturan || {}) };
+    S.pertemuan = (r.pertemuan || []).sort((a, b) => t0(a) - t0(b));
+    S.presensi = r.presensi || []; S.izin = r.izin || []; S.konten = r.konten || [];
+    if (!r.me) throw new Error('Akun anggota tidak ditemukan'); cekStatus(r.me);
+    S.user = r.me; S.anggota = [r.me]; return;
+  }
   const set = await DB.list('pengaturan'); S.set = { ...DEF, ...(set[0] || {}) };
   S.pertemuan = (await DB.list('pertemuan')).sort((a, b) => t0(a) - t0(b));
   if (S.role === 'admin') {
@@ -998,8 +1078,9 @@ const ddmmyyyy = t => `${t.slice(8, 10)}${t.slice(5, 7)}${t.slice(0, 4)}`;
 function loginPanel() {
   const m = S.lm || 'masuk';
   if (m === 'ok') { const un = S.rg?.un; return `<div style="text-align:center;padding:8px 0 4px"><div class="cfi">${ic('check')}</div><h2>Pendaftaran Berhasil</h2><p class="sub" style="margin-bottom:18px">Akun Anda sudah tersimpan dan menunggu persetujuan admin MGMP. Anda baru dapat masuk setelah akun disetujui.</p>${un ? `<div class="crd" style="text-align:left"><div class="rw"><div><small>Username</small><code>${h(un)}</code></div></div><div class="rw"><div><small>Password</small><code>${h(un)}</code></div></div></div><p class="sub" style="margin:-4px 0 18px">Simpan data ini. Setelah masuk, Anda dapat mengganti password di menu Pengaturan.</p>` : ''}<button type="button" class="btn" style="width:100%" data-act="lm" data-m="masuk">Ke Halaman Masuk</button></div>` }
-  if (m === 'lupa') return `<div class="lgk"><button type="button" class="btn o sm" data-act="lm" data-m="masuk">‹ Kembali ke Masuk</button></div><form id="fq" autocomplete="off"><div class="lgi">${ic('lock')}</div><h2>Pulihkan Akun</h2><p class="sub">Masukkan tanggal lahir yang pernah Anda daftarkan sebagai anggota MGMP. Username dan password Anda akan ditampilkan.</p>
+  if (m === 'lupa') return `<div class="lgk"><button type="button" class="btn o sm" data-act="lm" data-m="masuk">‹ Kembali ke Masuk</button></div><form id="fq" autocomplete="off"><div class="lgi">${ic('lock')}</div><h2>Pulihkan Akun</h2><p class="sub">Masukkan tanggal lahir dan tempat lahir yang pernah Anda daftarkan sebagai anggota MGMP. Username dan password Anda akan ditampilkan.</p>
   <div class="f"><label>Tanggal Lahir Terdaftar *</label><input class="in" type="date" name="tanggal_lahir" required min="1940-01-01" max="${fmtD(new Date())}" autocomplete="off"></div>
+  <div class="f"><label>Tempat Lahir Terdaftar *</label><input class="in" name="tempat_lahir" required minlength="2" maxlength="100" placeholder="Contoh: Bandar Lampung" autocomplete="off"></div>
   <button class="btn" style="width:100%;margin-top:8px">${ic('check')}Pulihkan Akun</button></form>
   <div class="lgh">${ic('info')}<span><b>Password dikembalikan ke bawaan.</b> Password akan diatur ulang sama dengan tanggal lahir (format HHBBTTTT). Setelah masuk, segera ganti di menu Pengaturan.</span></div>`;
   if (m === 'lupa_ok') { const r = S.rec || {}; return `<div style="padding:8px 0 4px"><div class="cfi">${ic('check')}</div><h2 style="text-align:center">Akun Ditemukan</h2><p class="sub" style="text-align:center;margin-bottom:18px">Halo, <b>${h(r.nama || '')}</b>. Password Anda sudah diatur ulang. Gunakan data berikut untuk masuk.</p><div class="crd"><div class="rw"><div><small>Username</small><code>${h(r.username || '')}</code></div><button type="button" class="btn o sm" data-act="cp" data-v="${h(r.username || '')}">Salin</button></div><div class="rw"><div><small>Password</small><code>${h(r.password || '')}</code></div><button type="button" class="btn o sm" data-act="cp" data-v="${h(r.password || '')}">Salin</button></div></div><button type="button" class="btn" style="width:100%" data-act="lm" data-m="masuk">Masuk Sekarang</button><p class="sub" style="margin:14px 0 0;text-align:center">Demi keamanan, ganti password di menu <b>Pengaturan</b> setelah masuk.</p></div>` }
@@ -1026,7 +1107,7 @@ function loginPanel() {
 }
 function loginView() {
   stopMedia(); const lg = h(S.set.logo_url || LOGO);
-  root.innerHTML = `<div class="lgn"><button type="button" class="thm lgt" data-act="theme" title="Ganti tema" aria-label="Ganti tema terang/gelap">${ic('moon', 'moon')}${ic('sun', 'sun')}</button><div class="lgw"><div class="lgl"><div class="lgo"><img src="${lg}" alt="Logo"></div><h1>${h(S.set.nama_aplikasi)}</h1><b class="sch">KOTA BANDAR LAMPUNG</b><span class="ta">Tahun Ajaran ${h(S.set.tahun_ajaran)}</span><p>Portal kolaborasi guru Informatika: presensi digital dengan pengenalan wajah dan lokasi, berbagi media pembelajaran, serta rekap kegiatan dalam satu tempat.</p><div class="fc">${ic('camera')}<div><b>Presensi Wajah &amp; Lokasi</b><span>Sekali presensi otomatis tercatat ke rekap pertemuan.</span></div></div><div class="fc">${ic('book')}<div><b>Galeri Media Pembelajaran &amp; Kartu Digital</b><span>Bagikan media belajar dan tampilkan kartu anggota ber-QR.</span></div></div><div class="lgf"><em>${IS_PREVIEW ? 'Mode: Preview' : 'Mode: Produksi'}</em><span>PWA Ready v3.0</span></div></div>
+  root.innerHTML = `<div class="lgn"><button type="button" class="thm lgt" data-act="theme" title="Ganti tema" aria-label="Ganti tema terang/gelap">${ic('moon', 'moon')}${ic('sun', 'sun')}</button><div class="lgw"><div class="lgl"><div class="lgo"><img src="${lg}" alt="Logo"></div><h1>${h(S.set.nama_aplikasi)}</h1><b class="sch">KOTA BANDAR LAMPUNG</b><span class="ta">Tahun Ajaran ${h(S.set.tahun_ajaran)}</span><p>Portal kolaborasi guru Informatika: presensi digital dengan pengenalan wajah dan lokasi, berbagi media pembelajaran, serta rekap kegiatan dalam satu tempat.</p><div class="fc">${ic('camera')}<div><b>Presensi Wajah &amp; Lokasi</b><span>Sekali presensi otomatis tercatat ke rekap pertemuan.</span></div></div><div class="fc">${ic('book')}<div><b>Galeri Media Pembelajaran &amp; Kartu Digital</b><span>Bagikan media belajar dan tampilkan kartu anggota ber-QR.</span></div></div><div class="lgf"><em>${IS_PREVIEW ? 'Mode: Preview' : 'Mode: Produksi'}</em><span>PWA Ready v3.3</span></div></div>
   <div class="lgr">${loginPanel()}
   ${IS_PREVIEW ? `<div class="pvx"><b>Mode Preview Aktif</b> (data dummy)<br>Admin: <code>admin / edudigital</code><br>Anggota: <code>peserta / edudigital</code><div><button class="btn y sm" data-act="ql" data-r="admin">Quick Login Admin</button><button class="btn o sm" data-act="ql" data-r="anggota">Quick Login Anggota</button></div></div>` : ''}<p class="lgc">© ${new Date().getFullYear()} MGMP ${h(S.set.mapel)} Kota Bandar Lampung</p></div></div></div>`;
 }
@@ -1038,14 +1119,18 @@ async function login(role, u, p) {
   await busy(async () => {
     if (role === 'admin') {
       if (IS_PREVIEW) { if (u.trim() !== 'admin' || p !== 'edudigital') throw new Error('Email/username atau password salah'); S.user = { id: 'admin', email: 'admin' } }
-      else { const { data, error } = await sb.auth.signInWithPassword({ email: u.trim(), password: p }); if (error) throw new Error('Email/username atau password salah'); S.user = { id: data.user.id, email: data.user.email } }
+      else { const { data, error } = await sb.auth.signInWithPassword({ email: u.trim(), password: p }); if (error) throw new Error('Email/username atau password salah'); const { data: isAdm } = await sb.rpc('saya_admin'); if (isAdm !== true) { await sb.auth.signOut(); throw new Error('Akun ini bukan admin portal.') } S.user = { id: data.user.id, email: data.user.email } }
     } else {
-      u = u.trim().toLowerCase(); let r;
-      if (IS_PREVIEW) r = mem.anggota.find(x => x.username === u && x.password === p);
-      else { const { data, error } = await sb.from('anggota').select('*').eq('username', u).eq('password', p).maybeSingle(); if (error) throw error; r = data }
-      if (!r) throw new Error('Email/username atau password salah');
-      cekStatus(r);
-      S.user = r; try { localStorage.setItem('mgmp_uid', r.id) } catch { }
+      u = u.trim().toLowerCase();
+      if (IS_PREVIEW) {
+        const r = mem.anggota.find(x => x.username === u && x.password === p);
+        if (!r) throw new Error('Email/username atau password salah');
+        cekStatus(r); S.user = r;
+      } else {
+        const r = await RPC('login_anggota', { p_username: u, p_password: p });
+        if (!r?.ok) throw new Error({ TERLALU_BANYAK: 'Terlalu banyak percobaan gagal. Coba lagi dalam 10 menit.', MENUNGGU: 'Akun Anda belum disetujui admin MGMP. Silakan coba lagi setelah akun disetujui.', NONAKTIF: 'Akun Anda dinonaktifkan. Hubungi admin MGMP.' }[r?.error] || 'Email/username atau password salah');
+        setTok(r.token); S.user = { id: null };
+      }
     }
     S.role = role; await loadAll();
   }, 'Memverifikasi akun…');
@@ -1349,10 +1434,11 @@ FM.fi = async f => {
   if (S.presensi.some(x => x.pertemuan_id === d.pertemuan_id && x.anggota_id === aid)) throw new Error('Anggota ini sudah presensi pada pertemuan tersebut.');
   if (!adm && pSt(p) === 'Selesai') throw new Error('Pertemuan sudah selesai.');
   const row = { pertemuan_id: d.pertemuan_id, anggota_id: aid, jenis: d.jenis, alasan: d.alasan.trim(), status: adm ? d.status : 'Menunggu' }, ex = S.izin.find(x => x.pertemuan_id === d.pertemuan_id && x.anggota_id === aid);
-  ex ? await DB.set('ketidakhadiran', ex.id, row) : await DB.add('ketidakhadiran', row);
+  if (memberServer()) await RPC('kirim_ketidakhadiran', MA({ p_pertemuan: d.pertemuan_id, p_jenis: d.jenis, p_alasan: row.alasan }));
+  else ex ? await DB.set('ketidakhadiran', ex.id, row) : await DB.add('ketidakhadiran', row);
   closeM(); await loadAll(); go('izin'); toast('Ketidakhadiran tersimpan');
 };
-A.izDel = async d => { if (!await confirmBox({ title: 'Hapus Ketidakhadiran?', msg: 'Data ketidakhadiran ini akan dihapus permanen dan tidak dapat dikembalikan.', ok: 'Ya, Hapus', danger: true })) return; await busy(() => DB.del('ketidakhadiran', d.id), 'Menghapus…'); await reload(); toast('Data dihapus') };
+A.izDel = async d => { if (!await confirmBox({ title: 'Hapus Ketidakhadiran?', msg: 'Data ketidakhadiran ini akan dihapus permanen dan tidak dapat dikembalikan.', ok: 'Ya, Hapus', danger: true })) return; await busy(() => memberServer() ? RPC('hapus_ketidakhadiran', MA({ p_id: d.id })) : DB.del('ketidakhadiran', d.id), 'Menghapus…'); await reload(); toast('Data dihapus') };
 A.izOk = async () => { const ids = $$('.ck:checked').map(x => x.value); if (!ids.length) return toast('Centang data yang ingin disetujui.', 'er'); await busy(() => Promise.all(ids.map(id => DB.set('ketidakhadiran', id, { status: 'Disetujui' }))), 'Menyetujui…'); await reload(); toast(`${ids.length} data disetujui`) };
 A.ckall = (d, t) => $$('.ck').forEach(c => c.checked = t.checked);
 
@@ -1390,29 +1476,54 @@ A.png = async d => {
 };
 
 // ---------- PRESENSI (ANGGOTA) ----------
+const eu=(a,b)=>{let s=0;for(let i=0;i<a.length;i++){const x=a[i]-b[i];s+=x*x}return Math.sqrt(s)};
+const mean=L=>L[0].map((_,k)=>L.reduce((a,d)=>a+d[k],0)/L.length);
+const TITIK=[19,24,36,39,42,45,30,48,51,54,57,8];
+function dots(pts,w,h){const g=$('#dots');if(!g)return;if(!pts){g.innerHTML='';return}g.setAttribute('viewBox','0 0 '+w+' '+h);
+  g.innerHTML=pts.map(p=>'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(w/170).toFixed(1)+'"/>').join('')}
+const _lc=document.createElement('canvas');_lc.width=48;_lc.height=36;
+function lumOf(v){try{const x=_lc.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,48,36);const d=x.getImageData(0,0,48,36).data;let s=0;for(let i=0;i<d.length;i+=4)s+=.299*d[i]+.587*d[i+1]+.114*d[i+2];return s/(d.length/4)}catch(e){return 128}}
+function evalQ(d,v){const lum=lumOf(v);
+  if(lum<50)return{ok:false,k:'dark',msg:'Cahaya terlalu gelap. Cari tempat lebih terang'};
+  if(lum>238)return{ok:false,k:'glare',msg:'Cahaya terlalu silau. Hindari cahaya langsung ke kamera'};
+  if(!d)return{ok:false,k:'none',msg:'Wajah belum terdeteksi. Hadapkan wajah ke kamera'};
+  const bx=d.detection.box,W=v.videoWidth,H=v.videoHeight,rel=bx.width/W,cx=(bx.x+bx.width/2)/W,cy=(bx.y+bx.height/2)/H;
+  if(d.detection.score<.6)return{ok:false,k:'low',msg:'Wajah kurang jelas. Perbaiki pencahayaan'};
+  if(rel<.22)return{ok:false,k:'far',msg:'Dekatkan wajah ke kamera'};
+  if(rel>.72)return{ok:false,k:'near',msg:'Jauhkan sedikit wajah dari kamera'};
+  if(Math.abs(cx-.5)>.18||Math.abs(cy-.5)>.22)return{ok:false,k:'pos',msg:'Posisikan wajah di dalam bingkai'};
+  const L=d.landmarks,mc=p=>({x:p.reduce((a,q)=>a+q.x,0)/p.length,y:p.reduce((a,q)=>a+q.y,0)/p.length}),e1=mc(L.getLeftEye()),e2=mc(L.getRightEye()),nz=L.positions[30],ew=Math.hypot(e2.x-e1.x,e2.y-e1.y)||1;
+  const yaw=(nz.x-(e1.x+e2.x)/2)/ew,roll=Math.atan2(e2.y-e1.y,e2.x-e1.x)*180/Math.PI;
+  if(Math.abs(yaw)>.22)return{ok:false,k:'yaw',msg:'Hadapkan wajah lurus ke kamera'};
+  if(Math.abs(roll)>14)return{ok:false,k:'roll',msg:'Tegakkan posisi kepala'};
+  return{ok:true,k:'ok',msg:'Wajah terdeteksi. Siap dipindai'}}
+const TFO=()=>new faceapi.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:.55});
+const useFace = () => S.set.baca_wajah !== false;
+const radOK = p => S.pos && dist(S.pos.lat, S.pos.lng, +p.latitude, +p.longitude) <= +p.radius_meter;
+const sudah = p => S.presensi.some(x => x.pertemuan_id === p.id && x.anggota_id === S.user.id);
+const jam = t => new Date(t).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace('.', ':');
+const mine = p => S.presensi.find(x => x.pertemuan_id === p.id && x.anggota_id === S.user.id);
 PG.presensi = () => {
   const p = curP(); if (!p) return `<div class="cc em">${ic('calendar')}<br>Belum ada pertemuan terjadwal. Menunggu admin menjadwalkan pertemuan.</div>`;
-  const done = S.presensi.find(x => x.pertemuan_id === p.id);
-  const info = `<div class="cc"><h3>${ic('calendar')}${h(p.judul)}</h3><dl class="inf"><dt>Tanggal</dt><dd>${tgl(p.tanggal)}</dd><dt>Waktu</dt><dd>${T5(p.jam_mulai)} - ${T5(p.jam_selesai)}</dd><dt>Seragam</dt><dd>${h(p.dresscode || '-')}</dd><dt>Tempat</dt><dd>${h(p.tempat)}</dd><dt>Batas Jarak</dt><dd>${p.radius_meter} meter</dd><dt>Presensi Dibuka</dt><dd>${PRES_AWAL_MENIT} menit sebelum mulai</dd><dt>Toleransi</dt><dd>${p.toleransi_menit} menit (lewat dari itu terlambat)</dd></dl></div>`;
-  if (done) return `<div class="pg2">${info}<div class="cc succ"><div class="ck">${ic('check')}</div><h3 style="justify-content:center;font-size:18px">Presensi Berhasil</h3><p>${bg(done.status)}</p><p>${new Date(done.waktu_presensi).toLocaleString('id-ID')}</p><p class="mu">Jarak ${Math.round(done.jarak_meter)} m dari titik lokasi. Presensi cukup dilakukan sekali.</p></div></div>`;
-  return `<div class="pg2">${info}<div class="rc" style="display:grid;gap:14px"><div class="cc vf"><h3>${ic('camera')}Verifikasi Wajah</h3><div class="cam"><video id="pv" autoplay playsinline muted></video><div class="rg"></div><div class="rs" id="rs"></div></div><button class="btn y" id="pb" data-act="pres" style="width:100%;margin-top:12px" hidden disabled></button></div><div class="cc"><h3>${ic('check')}Syarat Presensi</h3><div id="chips"></div></div></div></div>`;
+  const info = `<div class="cc"><h3>${ic('calendar')}${h(p.judul)}</h3><dl class="inf"><dt>Tanggal</dt><dd>${tgl(p.tanggal)}</dd><dt>Waktu</dt><dd>${T5(p.jam_mulai)} - ${T5(p.jam_selesai)}</dd><dt>Seragam</dt><dd>${h(p.dresscode || '-')}</dd><dt>Tempat</dt><dd>${h(p.tempat)}</dd><dt>Batas Jarak</dt><dd>${p.radius_meter} meter</dd><dt>Toleransi</dt><dd>${p.toleransi_menit} menit</dd><dt>Verifikasi</dt><dd>${useFace() ? 'ID wajah' : 'Selfie + konfirmasi'}</dd></dl></div>`;
+  const d = mine(p);
+  if (d) return `<div class="pg2">${info}<div class="cc succ"><div class="ck">${ic('check')}</div><h3 style="justify-content:center;font-size:18px">Presensi Berhasil</h3><p>${bg(d.status)}</p>${d.foto_selfie ? `<img src="${h(d.foto_selfie)}" alt="Foto presensi" style="width:180px;max-width:100%;border-radius:14px;transform:scaleX(-1)">` : ''}<p>${new Date(d.waktu_presensi).toLocaleString('id-ID')}</p><p class="mu">Jarak ${Math.round(d.jarak_meter)} m. Presensi cukup dilakukan sekali.</p></div></div>`;
+  return `<div class="ps"><div class="stage" id="stg"><video id="pv" autoplay playsinline muted class="hid"></video><svg id="dots" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div id="camPh"><p>Menyiapkan kamera...</p></div><div class="st-top"><button class="st-back" type="button" id="bBack" aria-label="Kembali ke Beranda">&#8592;</button><div class="st-time">${ic('clock')}<b id="pClock">--:--</b><span>WIB</span></div><div class="st-date">${tgl(fmtD(new Date()))}</div><div class="hud" id="camHud" role="status"></div></div></div>
+  <div class="side2"><div class="cc"><h3>${ic('pin')}${h(p.tempat || 'Lokasi Pertemuan')}</h3><div id="pDist"></div><div class="note" id="pNote">Memuat...</div><button class="btn o" type="button" id="bGps">Muat Ulang Lokasi</button> <button class="btn y" type="button" id="bEnr" hidden>${ic('camera')}Daftarkan Wajah</button> <button class="btn" type="button" id="bCam" hidden>Coba Kamera Lagi</button></div><div class="cc"><div id="pmap"></div></div>${info}</div></div>`;
 };
-function updPres() {
-  const p = curP(), b = $('#pb'); if (!p || !b) return;
-  const st = pSt(p), d = S.pos ? dist(S.pos.lat, S.pos.lng, +p.latitude, +p.longitude) : null, rad = +p.radius_meter, inR = d != null && d <= rad, has = !!S.user.face_descriptor;
-  const c = (k, t, i, x = '') => `<div class="chp ${k}">${ic(i)}<span style="flex:1">${t}</span>${x}</div>`, rb = l => `<button type="button" class="btn sm o" data-act="geoRetry">${l}</button>`, ac = S.pos?.acc ? ` • akurasi ±${S.pos.acc} m` : '';
-  $('#chips').innerHTML = (st === 'Berlangsung' ? c('ok', 'Pertemuan sedang berlangsung', 'clock') : canPres(p) ? c('ok', `Presensi sudah dibuka (pertemuan mulai ${T5(p.jam_mulai)})`, 'clock') : st === 'Selesai' ? c('er', 'Pertemuan sudah selesai', 'clock') : c('wn', `Presensi dibuka ${PRES_AWAL_MENIT} menit sebelum mulai (${tgl(p.tanggal)}, ${new Date(tO(p)).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace('.', ':')})`, 'clock'))
-    + (d == null ? (S.gerr ? c('er', S.gerr, 'pin', rb('Coba Lagi')) : S.gslow ? c('wn', 'Masih mencari lokasi… pastikan GPS aktif dan izin lokasi diberikan.', 'pin', rb('Coba Lagi')) : c('wn', 'Mencari titik lokasi Anda…', 'pin')) : inR ? c('ok', `Dalam jangkauan: ${Math.round(d)} m (maks ${rad} m)${ac}`, 'pin') : c('er', `Di luar jangkauan: ${Math.round(d)} m (maks ${rad} m)${ac}`, 'pin', rb('Perbarui')))
-    + (S.cerr ? c('er', S.cerr, 'camera') : S.ferr ? c('er', S.ferr, 'camera') : !S.fr ? c('wn', 'Memuat model pengenalan wajah…', 'camera') : has ? c(S.sm ? 'wn' : 'ok', S.sm || 'Memindai wajah otomatis…', 'camera') : c('wn', 'Wajah belum direkam. Rekam wajah terlebih dahulu.', 'camera'));
-  b.hidden = has; b.innerHTML = ic('camera') + 'Rekam Wajah Saya'; b.disabled = !(S.fr && S.camOk);
-}
-// ---------- lokasi presensi (cepat via jaringan, lalu GPS akurat, dengan coba ulang) ----------
-const GMSG = c => c === 1 ? 'Izin lokasi ditolak. Izinkan akses lokasi untuk situs ini di pengaturan browser, lalu tekan "Coba Lagi".'
-  : c === 3 ? 'Pencarian lokasi melebihi batas waktu. Aktifkan GPS atau pindah ke area terbuka, lalu tekan "Coba Lagi".'
-  : 'Titik lokasi belum tersedia. Aktifkan GPS/Lokasi perangkat, lalu tekan "Coba Lagi".';
+function hud(q) { const a = $('#camHud'), c = $('#stg'); if (!a || !c) return; a.textContent = q.msg || ''; const w = q.k === 'wait'; a.className = 'hud' + (q.ok ? ' ok' : w ? '' : ' bad'); c.classList.toggle('ok', !!q.ok); c.classList.toggle('bad', !q.ok && !w); c.classList.toggle('scan', !q.ok) }
+// ---------- lokasi ----------
+const GMSG = c => c === 1 ? 'Izin lokasi ditolak. Izinkan akses lokasi untuk situs ini di pengaturan browser, lalu muat ulang lokasi.'
+  : c === 3 ? 'Pencarian lokasi melebihi batas waktu. Aktifkan GPS atau pindah ke area terbuka, lalu muat ulang lokasi.'
+  : 'Titik lokasi belum tersedia. Aktifkan GPS/Lokasi perangkat, lalu muat ulang lokasi.';
 function setPos(x, coarse) {
   if (coarse && S.pos) return;
-  S.pos = { lat: x.coords.latitude, lng: x.coords.longitude, acc: Math.round(x.coords.accuracy || 0) }; S.gerr = ''; S.gslow = false; updPres();
+  const acc = Math.round(x.coords.accuracy || 0), now = Date.now();
+  if (S.pos && acc > S.pos.acc * 3 && now - S.pos.t < 20000) return; // abaikan titik kasar sesudah titik akurat
+  S.pos = { lat: x.coords.latitude, lng: x.coords.longitude, acc, t: now }; S.gerr = ''; S.gslow = false;
+  if (S.pmap) { const ll = [S.pos.lat, S.pos.lng]; S.um ? S.um.setLatLng(ll) : (S.um = L.circleMarker(ll, { radius: 7, color: '#fff', fillColor: '#16a34a', fillOpacity: 1 }).addTo(S.pmap)) }
+  updPres();
 }
 function geoStart(auto) {
   const g = navigator.geolocation; clearTimeout(S.gr); clearTimeout(S.gt);
@@ -1426,64 +1537,138 @@ function geoStart(auto) {
   S.gt = setTimeout(() => { if (!S.pos && !S.gerr) { S.gslow = true; updPres() } }, 12000);
   updPres();
 }
-A.geoRetry = () => { S.gtry = 0; geoStart() };
-HK.presensi = async () => {
-  const p = curP(); if (!p || S.presensi.some(x => x.pertemuan_id === p.id)) return;
-  S.pos = null; S.fr = false; S.camOk = false; S.gerr = ''; S.gslow = false; S.gtry = 0; S.cerr = ''; S.ferr = ''; updPres(); S.tm = setInterval(updPres, 15000);
-  geoStart();
-  try { navigator.permissions?.query({ name: 'geolocation' }).then(pm => { pm.onchange = () => { if (pm.state === 'granted' && !S.pos && S.page === 'presensi') geoStart() } }).catch(() => { }) } catch { }
-  try { await cam($('#pv')); S.camOk = !!S.stream } catch { S.cerr = 'Kamera tidak dapat diakses. Izinkan akses kamera pada browser.' }
-  updPres(); try { await loadFace(); S.fr = true } catch (e) { S.ferr = e.message } updPres(); scanStart();
-};
-const wait = ms => new Promise(r => setTimeout(r, ms));
-// hasil tampil di atas kamera: foto presensi 4 detik (tanpa keterangan), pesan lain 2 detik
-async function showRs(k, t, sub, img) {
-  const e = $('#rs'); if (!e) return;
-  e.className = 'rs on ' + k; e.innerHTML = img ? `<img class="rp" src="${img}" alt="Foto presensi">` : `<div class="ri">${ic(k === 'er' ? 'alert' : 'check')}</div><b>${h(t)}</b><span>${h(sub || '')}</span>`;
-  await wait(img ? 4000 : 2000); const e2 = $('#rs'); if (e2) { e2.className = 'rs'; e2.innerHTML = '' }
+A.geoRetry = () => { S.gtry = 0; S.pos = null; geoStart() };
+function updPres() {
+  const p = curP(), n = $('#pNote'); if (!p || !n || S.page !== 'presensi') return;
+  const now = new Date(), has = !!S.user.face_descriptor, need = useFace() && !has, open = canPres(p), rad = +p.radius_meter;
+  $('#pClock').textContent = jam(now);
+  const d = S.pos ? dist(S.pos.lat, S.pos.lng, +p.latitude, +p.longitude) : null;
+  $('#pDist').innerHTML = d == null ? '<span class="bd">Mencari GPS...</span>' : `<span class="bd" style="background:${d <= rad ? '#dcfce7;color:#146c34' : '#fee2e2;color:#b91c1c'}">${Math.round(d)} m (maks ${rad} m) ±${S.pos.acc} m</span>`;
+  let m = '', c = 'r';
+  if (need) m = 'Wajah belum terdaftar. Hadapkan wajah ke kamera lalu tekan "Daftarkan Wajah".';
+  else if (!open) m = pSt(p) === 'Selesai' ? 'Pertemuan sudah selesai.' : `Presensi dibuka ${PRES_AWAL_MENIT} menit sebelum mulai (${tgl(p.tanggal)}, ${jam(tO(p))}).`;
+  else if (d == null) { m = S.gerr || (S.gslow ? 'Masih mencari lokasi. Pastikan GPS aktif.' : 'Menunggu lokasi GPS...'); if (!S.gerr) c = '' }
+  else if (d > rad) m = `Anda di luar jangkauan lokasi (${Math.round(d)} m).` + (S.pos.acc > 150 ? ' Akurasi GPS rendah: aktifkan Lokasi Tepat dan pindah ke tempat terbuka.' : '');
+  else { c = 'g'; m = useFace() ? 'Lokasi sesuai. Hadapkan wajah ke kamera, presensi tersimpan otomatis.' : 'Lokasi sesuai. Setelah hitung mundur 3 detik, periksa foto lalu tekan Simpan presensi.' }
+  if (S.perr && now < S.perrT) { m = S.perr; c = 'r' }
+  n.className = 'note ' + c; n.textContent = m;
+  $('#bEnr').hidden = !need;
+  const on = open || need;
+  if (on && !S.stream && !S.camBusy && !S.cerr && !document.hidden) startCam();
+  else if (!on && !S.camBusy) { if (S.stream) { S.stream.getTracks().forEach(t => t.stop()); S.stream = null; S.scn++; nfHide(); $('#pv').classList.add('hid') } camPh('Kamera nonaktif. ' + m) }
 }
-// rekam wajah pertama kali (satu-satunya tombol di halaman presensi)
-A.pres = async () => {
-  const v = $('#pv'), me = S.user; if (!v || me.face_descriptor) return;
-  ld(1, 'Merekam wajah…');
+function camPh(m) { const a = $('#camPh'); if (!a) return; a.classList.remove('hid'); a.innerHTML = `<p>${h(m)}</p>` }
+async function startCam() {
+  const tok = S.scn = (S.scn || 0) + 1; S.camBusy = true; camPh('Menyiapkan kamera...');
+  const live = () => tok === S.scn && S.page === 'presensi';
   try {
-    const r = await detect(v);
-    if (!r) { snd(0); return toast('Wajah tidak terdeteksi. Hadapkan wajah ke kamera dengan pencahayaan cukup.', 'er') }
-    const ds = Array.from(r.descriptor); await DB.set('anggota', me.id, { face_descriptor: ds }); me.face_descriptor = ds;
-  } catch (e) { snd(0); return toast(msg(e), 'er') } finally { ld(0) }
-  snd(1); updPres(); await showRs('ok', 'Wajah berhasil direkam', 'Presensi akan diproses otomatis.');
-};
-// pemindaian otomatis: tanpa tombol, presensi tersimpan begitu wajah cocok dan syarat terpenuhi
-function scanStart() {
-  clearTimeout(S.sc); const id = S.scn = (S.scn || 0) + 1;
-  const live = () => id === S.scn && S.page === 'presensi' && S.stream;
-  const tick = async () => {
+    const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 } }, audio: false });
+    const v = $('#pv'); if (!live() || !v) return st.getTracks().forEach(t => t.stop());
+    S.stream = st; v.srcObject = st; await v.play().catch(() => { });
+    v.classList.remove('hid'); $('#camPh').classList.add('hid'); $('#stg').classList.add('on');
+    if (useFace()) { hud({ k: 'wait', msg: 'Memuat model pengenalan wajah...' }); await loadFace(); }
     if (!live()) return;
-    const p = curP(), v = $('#pv'), me = S.user;
-    if (p && v && S.fr && S.camOk && me.face_descriptor && !S.scb && S.pos && canPres(p) && dist(S.pos.lat, S.pos.lng, +p.latitude, +p.longitude) <= +p.radius_meter && !S.presensi.some(x => x.pertemuan_id === p.id)) {
-      S.scb = 1; try { await autoPres(p, v, me, live) } catch (e) { snd(0); toast(msg(e), 'er'); await wait(3000) } finally { S.scb = 0 }
-    }
-    if (live()) S.sc = setTimeout(tick, 800);
+    S.buf = []; S.nfT0 = Date.now(); loop(tok);
+  } catch (e) { if (live()) { S.cerr = S.stream ? msg(e) : 'Kamera tidak dapat diakses. Izinkan akses kamera pada browser.'; camPh(S.cerr); $('#bCam').hidden = false } }
+  finally { if (tok === S.scn) S.camBusy = false }
+}
+// syarat presensi terpenuhi (waktu, lokasi, belum presensi)
+const siap = p => p && canPres(p) && radOK(p) && !sudah(p) && !S.scb && !(S.perr && Date.now() < S.perrT);
+function loop(tok) {
+  clearTimeout(S.sc);
+  const run = async () => {
+    const v = $('#pv'); if (tok !== S.scn || !S.stream || !v) return;
+    const p = curP();
+    try {
+      if (!useFace()) {
+        if (!S.nf) hud({ k: 'wait', msg: 'Hadapkan wajah ke kamera' });
+        if (!S.nf && siap(p) && Date.now() - S.nfT0 > 1500 && v.videoWidth && lumOf(v) >= 30) nfBegin();
+      } else if (!S.scb && v.videoWidth && !v.paused) {
+        const last = S.buf[S.buf.length - 1], full = !!(S.q?.ok && (!last || Date.now() - last.t > 700));
+        const q = faceapi.detectSingleFace(v, TFO()).withFaceLandmarks(), d = await (full ? q.withFaceDescriptor() : q);
+        if (tok !== S.scn) return;
+        S.q = evalQ(d, v); hud(S.q); dots(d ? TITIK.map(i => d.landmarks.positions[i]) : null, v.videoWidth, v.videoHeight);
+        if (!S.q.ok) S.buf = []; else if (full && d?.descriptor) S.buf = [...S.buf, { t: Date.now(), d: Array.from(d.descriptor) }].slice(-3);
+        if (S.buf.length >= 2 && S.user.face_descriptor && siap(p)) await doPres(p, v);
+      }
+    } catch (e) { console.warn(e) }
+    if (tok === S.scn) S.sc = setTimeout(run, useFace() ? 100 : 200);
   };
-  S.sc = setTimeout(tick, 800);
+  run();
 }
-async function autoPres(p, v, me, live) {
-  const r = await detect(v); if (!live()) return;
-  if (!r) { if (S.sm !== 'Wajah belum terdeteksi. Hadapkan wajah ke kamera.') { S.sm = 'Wajah belum terdeteksi. Hadapkan wajah ke kamera.'; updPres() } return }
-  const ds = Array.from(r.descriptor), dc = faceapi.euclideanDistance(ds, me.face_descriptor);
-  if (dc > FACE_T) { snd(0); await showRs('er', 'Wajah tidak cocok', 'Wajah tidak sesuai dengan data anggota.'); S.sm = ''; updPres(); return }
-  S.sm = 'Wajah dikenali, menyimpan presensi…'; updPres();
-  const j = dist(S.pos.lat, S.pos.lng, +p.latitude, +p.longitude);
-  if ((await DB.list('presensi', { pertemuan_id: p.id, anggota_id: me.id })).length) { await loadAll(); return go('presensi') }
-  const cv = document.createElement('canvas'), k = 320 / (v.videoWidth || 640); cv.width = 320; cv.height = (v.videoHeight || 480) * k; cv.getContext('2d').drawImage(v, 0, 0, cv.width, cv.height);
-  const sc = document.createElement('canvas'), sk = Math.min(1, 640 / (v.videoWidth || 640)); sc.width = Math.round((v.videoWidth || 640) * sk); sc.height = Math.round((v.videoHeight || 480) * sk); sc.getContext('2d').drawImage(v, 0, 0, sc.width, sc.height); const shot = sc.toDataURL('image/jpeg', .9);
-  let selfie = null; try { const bl = await new Promise(rs => cv.toBlob(rs, 'image/jpeg', .7)); selfie = await upFile('foto-anggota', `selfie/${p.id}_${me.id}.jpg`, bl) } catch { }
-  const late = Date.now() > t0(p) + (+p.toleransi_menit || 0) * 60000, status = late ? 'Terlambat' : 'Hadir';
-  await DB.add('presensi', { pertemuan_id: p.id, anggota_id: me.id, waktu_presensi: new Date().toISOString(), latitude: S.pos.lat, longitude: S.pos.lng, jarak_meter: Math.round(j * 10) / 10, foto_selfie: selfie, skor_wajah: +(1 - dc).toFixed(3), status });
-  S.sm = ''; snd(1); stopMedia(); // presensi tersimpan: kamera & GPS langsung ditutup, foto tampil 4 detik
-  await showRs('ok', `Presensi ${status} • ${me.nama_lengkap}`, `${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace('.', ':')}`, shot);
-  if (S.page !== 'presensi') return; await loadAll(); go('presensi');
+// beberapa frame berkualitas, buang yang menyimpang, lalu dirata-rata
+async function getDesc(v, need = 3, limit = 10000) {
+  await loadFace();
+  const got = (S.buf || []).filter(x => Date.now() - x.t < 2500).slice(-need).map(x => x.d), min = need >= 5 ? 3 : 2, t = Date.now(); let q; S.buf = [];
+  while (got.length < need && Date.now() - t < limit && v.isConnected) {
+    const d = await faceapi.detectSingleFace(v, TFO()).withFaceLandmarks().withFaceDescriptor(); q = evalQ(d, v);
+    hud(q.ok ? { ok: true, msg: `Memindai wajah... ${got.length}/${need}` } : q);
+    if (q.ok) got.push(Array.from(d.descriptor)); else await wait(120);
+  }
+  const keep = got.length ? got.filter(d => eu(d, mean(got)) <= .32) : [];
+  if (keep.length < min) throw new Error((q && !q.ok ? q.msg + '. ' : '') + 'Wajah belum terbaca jelas. Hadapkan wajah lurus dengan cahaya cukup.');
+  return mean(keep).map(x => +x.toFixed(4));
 }
+function snap(v) { const k = Math.min(1, 480 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .75) }
+// ---------- hitung mundur 3 detik, lalu Ulangi foto / Simpan presensi ----------
+function nfHide() { clearInterval(S.nfIv); S.nf = null; $('#nfo')?.remove() }
+function nfBox(cls, html) { $('#nfo')?.remove(); const d = document.createElement('div'); d.id = 'nfo'; d.className = 'nfo' + cls; d.innerHTML = html; $('#stg').appendChild(d) }
+function nfBegin() {
+  S.nf = { end: Date.now() + 3000 };
+  nfBox(' hitung', '<div class="nfc"><b class="nfk" id="nfN">3</b><span>Hadapkan wajah ke kamera</span></div>');
+  S.nfIv = setInterval(() => {
+    const v = $('#pv'), p = curP(); if (!v || !S.stream || !siap(p)) return nfHide();
+    const n = Math.ceil((S.nf.end - Date.now()) / 1000);
+    if (n > 0) return $('#nfN') && ($('#nfN').textContent = n);
+    if (lumOf(v) < 30) return S.nf.end = Date.now() + 1000;
+    clearInterval(S.nfIv); const shot = S.nf.shot = snap(v);
+    nfBox('', `<img alt="Selfie presensi" src="${shot}"><div class="nfc"><span id="nfT">Periksa foto. Pastikan wajah terlihat jelas</span><div class="nfb"><button class="btn o" id="nfRe" type="button">Ulangi foto</button><button class="btn g" id="nfOk" type="button">Simpan presensi</button></div></div>`);
+    hud({ ok: true, msg: 'Selfie diambil' });
+    $('#nfRe').onclick = () => { nfHide(); S.nfT0 = Date.now() - 800 };
+    $('#nfOk').onclick = () => doPres(curP(), $('#pv'), shot);
+  }, 150);
+}
+function sndSay(t) { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'id-ID'; speechSynthesis.cancel(); speechSynthesis.speak(u) } catch { } }
+async function doPres(p, v, shot) {
+  if (S.scb) return;
+  S.scb = 1; const n = $('#pNote'); $$('.nfb').forEach(e => e.hidden = true); n.className = 'note g'; n.textContent = 'Menyimpan presensi...';
+  try {
+    if (!p || !canPres(p) || !radOK(p)) throw new Error('Waktu atau lokasi presensi tidak memenuhi syarat.');
+    const me = S.user; let skor = null, desc = null;
+    if (useFace()) { desc = Array.from(await getDesc(v)) } // dikirim ke server; pencocokan wajah dilakukan di server
+    let selfie = null;
+    try { selfie = await upFile('foto-anggota', `selfie/${uid()}.jpg`, await (await fetch(shot || snap(v))).blob()) }
+    catch (e) { if (!useFace()) throw new Error('Foto selfie gagal diunggah. Periksa koneksi lalu coba lagi.') }
+    if (IS_PREVIEW) {
+      if (useFace()) { const dc = faceapi.euclideanDistance(desc, me.face_descriptor); if (dc > FACE_T) throw new Error('Wajah tidak cocok dengan data anggota.'); skor = +(1 - dc).toFixed(3) }
+      const status = Date.now() > t0(p) + (+p.toleransi_menit || 0) * 60000 ? 'Terlambat' : 'Hadir';
+      await DB.add('presensi', { pertemuan_id: p.id, anggota_id: me.id, waktu_presensi: new Date().toISOString(), latitude: S.pos.lat, longitude: S.pos.lng, jarak_meter: Math.round(dist(S.pos.lat, S.pos.lng, +p.latitude, +p.longitude) * 10) / 10, foto_selfie: selfie, skor_wajah: skor, status });
+    } else {
+      // Server memakai jam server, menghitung jarak, mencocokkan wajah, dan menentukan Hadir/Terlambat.
+      await RPC('presensi_hadir', MA({ p_pertemuan: p.id, p_lat: S.pos.lat, p_lng: S.pos.lng, p_desc: desc, p_selfie: selfie }));
+    }
+    snd(1); sndSay(`Presensi berhasil. Terima kasih, ${me.nama_lengkap.split(',')[0]}.`); toast('Presensi tersimpan'); stopMedia(); await loadAll(); go('presensi');
+  } catch (e) { snd(0); S.perr = msg(e); S.perrT = Date.now() + 6000; toast(S.perr, 'er'); nfHide(); S.nfT0 = Date.now() + 4500 }
+  finally { S.scb = 0; updPres() }
+}
+A.pres = async () => {
+  const v = $('#pv'), me = S.user; if (!v || !S.stream || S.scb) return toast('Kamera belum siap.', 'er');
+  S.scb = 1;
+  try { const ds = await getDesc(v, 5, 15000); await saveFace(ds); me.face_descriptor = true; snd(1); toast('Wajah berhasil didaftarkan') }
+  catch (e) { snd(0); toast(msg(e), 'er') } finally { S.scb = 0; updPres() }
+};
+HK.presensi = async () => {
+  const p = curP(); if (!p || !$('#stg')) return;
+  Object.assign(S, { pos: null, gerr: '', gslow: false, gtry: 0, cerr: '', perr: '', scb: 0, camBusy: false, buf: [], q: null, nf: null, pmap: null, um: null });
+  $('#bBack').onclick = () => go('dash'); $('#bGps').onclick = A.geoRetry; $('#bEnr').onclick = A.pres;
+  $('#bCam').onclick = () => { S.cerr = ''; $('#bCam').hidden = true; updPres() };
+  if (window.L) { const c = [+p.latitude, +p.longitude]; S.pmap = L.map('pmap', { attributionControl: false }).setView(c, 17); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(S.pmap); L.circle(c, { radius: +p.radius_meter, color: '#1d4ed8' }).addTo(S.pmap) }
+  S.tm = setInterval(updPres, 1000); geoStart();
+  try { const set = await DB.list('pengaturan'); if (set[0]) S.set = { ...DEF, ...set[0] } } catch { }
+  updPres();
+};
+document.addEventListener('visibilitychange', () => { if (S.page !== 'presensi' || !$('#stg')) return; if (document.hidden) { S.scn++; S.stream?.getTracks().forEach(t => t.stop()); S.stream = null; S.camBusy = false; nfHide() } else { geoStart(1); updPres() } });
+const wait = ms => new Promise(r => setTimeout(r, ms));
 
 // ---------- PENGATURAN ----------
 PG.set = () => S.role === 'admin' ? `<div class="cc" style="max-width:720px"><h3>${ic('sliders')}Pengaturan Aplikasi</h3><form id="fs"><div class="fg">
@@ -1492,6 +1677,7 @@ PG.set = () => S.role === 'admin' ? `<div class="cc" style="max-width:720px"><h3
   <div class="f"><label>Tahun Ajaran</label><input class="in" name="tahun_ajaran" required placeholder="2026/2027" value="${h(S.set.tahun_ajaran)}"></div>
   <div class="f w"><label>Gambar Logo (URL)</label><input class="in" name="logo_url" value="${h(S.set.logo_url || '')}"></div>
   <div class="f w"><label>atau Unggah Logo Baru</label><input class="in" type="file" name="logo_file" accept="image/*"><img src="${h(S.set.logo_url || LOGO)}" alt="" style="width:80px;height:80px;object-fit:contain;margin-top:8px"></div>
+  <div class="f w"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="baca_wajah" ${S.set.baca_wajah !== false ? 'checked' : ''}>Aktifkan baca ID wajah saat presensi</label><small class="mu">Jika dimatikan, anggota cukup selfie (hitung mundur 3 detik) lalu menekan Simpan presensi. Lokasi dan jam tetap diperiksa.</small></div>
   <div class="f w skh"><h4>Media Sosial dan Dokumentasi</h4><p class="mu">Tautan ini tampil di Dashboard semua pengguna. Kosongkan kolom yang tidak dipakai.</p></div>
   ${SOC_KEYS.map(k => `<div class="f w"><label for="lk_${k}">${SOC[k].nama}</label><input class="in" id="lk_${k}" name="${k}" inputmode="url" autocomplete="off" placeholder="${SOC[k].contoh}" value="${h(S.set[k] || '')}">${k === 'link_galeri_dokumentasi' ? '<small class="mu">Link album Google Foto, folder Google Drive, atau situs lain. Atur akses "Siapa saja yang memiliki link" agar bisa dibuka anggota.</small>' : ''}</div>`).join('')}</div>
   <div class="mf"><button class="btn">Simpan Pengaturan</button></div></form></div>${bkCard()}`
@@ -1511,17 +1697,22 @@ FM.fs = async f => {
   const patch = { nama_aplikasi: d.nama_aplikasi.trim(), mapel: d.mapel.trim(), tahun_ajaran: d.tahun_ajaran.trim(), logo_url: logo || null };
   // Kolom tautan baru dikirim bila sudah ada di database (migrasi dijalankan) atau bila admin mengisinya.
   if (SOC_KEYS[0] in S.set || SOC_KEYS.some(k => tl[k])) Object.assign(patch, tl);
+  if ('baca_wajah' in S.set || !d.baca_wajah) patch.baca_wajah = !!d.baca_wajah;
   try { await DB.set('pengaturan', 1, patch) }
-  catch (e) { if (/link_(youtube|tiktok|instagram|galeri)/i.test(String(e?.message))) throw new Error('Kolom tautan belum ada di database. Jalankan supabase/migrasi-tautan-media-sosial.sql di Supabase SQL Editor, lalu simpan ulang.'); throw e }
+  catch (e) { if (/baca_wajah/i.test(String(e?.message))) throw new Error('Kolom baca_wajah belum ada. Jalankan supabase/migrasi-baca-wajah.sql di Supabase SQL Editor, lalu simpan ulang.'); if (/link_(youtube|tiktok|instagram|galeri)/i.test(String(e?.message))) throw new Error('Kolom tautan belum ada di database. Jalankan supabase/migrasi-tautan-media-sosial.sql di Supabase SQL Editor, lalu simpan ulang.'); throw e }
   await loadAll(); root.innerHTML = shell(); go('set'); toast('Pengaturan tersimpan');
 };
 FM.ffoto = async f => {
-  const file = f.foto.files[0]; if (!file) return; const b = await toBlob(file), me = S.user, url = await upFile('foto-anggota', `foto/${me.kode_anggota.replace(/[^\w.-]/g, '_')}.jpg`, b), patch = { foto_url: url }, ds = await descFromBlob(b);
-  if (ds) patch.face_descriptor = ds; await DB.set('anggota', me.id, patch); await loadAll(); root.innerHTML = shell(); go('set'); toast('Foto berhasil diganti' + (ds ? '' : ' (wajah pada foto tidak terdeteksi, gunakan "Rekam Wajah")'));
+  const file = f.foto.files[0]; if (!file) return; const b = await toBlob(file), me = S.user, url = await upFile('foto-anggota', `foto/${uid()}.jpg`, b), ds = await descFromBlob(b);
+  if (IS_PREVIEW) { const patch = { foto_url: url }; if (ds) patch.face_descriptor = ds; await DB.set('anggota', me.id, patch) }
+  else await RPC('ganti_foto', MA({ p_url: url, p_desc: ds }));
+  await loadAll(); root.innerHTML = shell(); go('set'); toast('Foto berhasil diganti' + (ds ? '' : ' (wajah pada foto tidak terdeteksi, gunakan "Rekam Wajah")'));
 };
 FM.fpw = async f => {
-  const d = fd(f); if (d.lama !== S.user.password) throw new Error('Password lama salah.'); if (d.baru !== d.ulang) throw new Error('Konfirmasi password baru tidak sama.');
-  await DB.set('anggota', S.user.id, { password: d.baru }); S.user.password = d.baru; f.reset(); toast('Password berhasil diganti');
+  const d = fd(f); if (d.baru !== d.ulang) throw new Error('Konfirmasi password baru tidak sama.');
+  if (IS_PREVIEW) { if (d.lama !== S.user.password) throw new Error('Password lama salah.'); await DB.set('anggota', S.user.id, { password: d.baru }); S.user.password = d.baru }
+  else { const r = await RPC('ganti_password', MA({ p_lama: d.lama, p_baru: d.baru })); if (!r?.ok) throw new Error({ SALAH: 'Password lama salah.', PENDEK: 'Password baru minimal 6 karakter.', TERLALU_BANYAK: 'Terlalu banyak percobaan. Coba lagi dalam 10 menit.' }[r?.error] || 'Password gagal diganti.') }
+  f.reset(); toast('Password berhasil diganti');
 };
 // ---------- BACKUP & RESTORE DATABASE (khusus admin) ----------
 const BK_APP = 'portal-mgmp-informatika', BK_FORMAT = 1, BK_PAGE = 1000, BK_CHUNK = 200;
@@ -1625,9 +1816,9 @@ A.enroll = () => {
   cam($('#ev')).catch(() => { closeM(); toast('Kamera tidak dapat diakses. Izinkan akses kamera.', 'er') });
 };
 A.enrollGo = async () => {
-  const v = $('#ev'); if (!v) return; const r = await busy(() => detect(v), 'Mendeteksi wajah…');
-  if (!r) { snd(0); return toast('Wajah tidak terdeteksi. Coba lagi.', 'er') }
-  await busy(() => DB.set('anggota', S.user.id, { face_descriptor: Array.from(r.descriptor) })); closeM(); await loadAll(); go('set'); snd(1); toast('Wajah berhasil direkam');
+  const v = $('#ev'); if (!v) return;
+  try { S.buf = []; const ds = await busy(() => getDesc(v, 5, 15000), 'Memindai wajah...'); await busy(() => saveFace(ds)); closeM(); await loadAll(); go('set'); snd(1); toast('Wajah berhasil direkam') }
+  catch (e) { snd(0); toast(msg(e), 'er') }
 };
 
 // ---------- KONTEN (DATA KONTEN & GALERI) ----------
@@ -1665,7 +1856,8 @@ FM.fk = async f => {
   if (!ok) throw new Error('Link media ajar tidak valid. Gunakan alamat yang diawali http:// atau https://.');
   if (!JENIS.includes(d.jenis_konten) || !MAPEL.includes(d.mapel) || !KLS.includes(+d.kelas)) throw new Error('Pilihan jenis media ajar, mata pelajaran, atau kelas tidak valid.');
   const row = { judul: d.judul.trim(), jenis_konten: d.jenis_konten, mapel: d.mapel, kelas: +d.kelas, deskripsi: d.deskripsi.trim(), link: u };
-  if (d.id) { const k = S.konten.find(x => x.id === d.id); if (!k || !kOwn(k)) throw new Error('Anda tidak memiliki akses untuk mengubah media ajar ini.'); await DB.set('konten', d.id, row) }
+  if (memberServer()) { if (d.id) { const k = S.konten.find(x => x.id === d.id); if (!k || !kOwn(k)) throw new Error('Anda tidak memiliki akses untuk mengubah media ajar ini.') } await RPC('simpan_konten', MA({ p_id: d.id || null, p_judul: row.judul, p_jenis: row.jenis_konten, p_mapel: row.mapel, p_kelas: row.kelas, p_deskripsi: row.deskripsi, p_link: row.link })) }
+  else if (d.id) { const k = S.konten.find(x => x.id === d.id); if (!k || !kOwn(k)) throw new Error('Anda tidak memiliki akses untuk mengubah media ajar ini.'); await DB.set('konten', d.id, row) }
   else { const adm = S.role === 'admin'; await DB.add('konten', { ...row, anggota_id: adm ? null : S.user.id, nama_kontributor: adm ? 'Administrator' : S.user.nama_lengkap, asal_sekolah: adm ? null : (S.user.asal_sekolah || null) }) }
   closeM(); await loadAll(); go(S.page); toast('Media ajar tersimpan');
 };
@@ -1674,7 +1866,7 @@ A.kEdit = d => { const k = S.konten.find(x => x.id === d.id); if (!k || !kOwn(k)
 A.kDel = async d => {
   const k = S.konten.find(x => x.id === d.id); if (!k || !kOwn(k)) throw new Error('Anda tidak memiliki akses untuk menghapus media ajar ini.');
   if (!await confirmBox({ title: 'Hapus Media Ajar?', msg: `Media ajar "${k.judul}" akan dihapus permanen dan tidak dapat dikembalikan.`, ok: 'Ya, Hapus', danger: true })) return;
-  await busy(() => DB.del('konten', d.id), 'Menghapus…'); await reload(); toast('Media ajar dihapus');
+  await busy(() => memberServer() ? RPC('hapus_konten', MA({ p_id: d.id })) : DB.del('konten', d.id), 'Menghapus…'); await reload(); toast('Media ajar dihapus');
 };
 
 const JM = { 'Permainan Aktif': ['#7c3aed', '#a78bfa', 'target'], 'Media Belajar': ['#0147ac', '#3b82f6', 'book'], 'Video Pembelajaran': ['#dc2626', '#f87171', 'play'], 'Bahan Ajar': ['#059669', '#34d399', 'file'], 'E-Book': ['#0284c7', '#38bdf8', 'book'], 'Info Grafis': ['#d97706', '#fbbf24', 'chart'], 'Augmented Reality (AR)': ['#0891b2', '#22d3ee', 'cube'], 'Artikel': ['#475569', '#94a3b8', 'edit'], 'Lainnya': ['#64748b', '#94a3b8', 'folder'] };
@@ -1702,7 +1894,7 @@ A.ql = d => login(d.r, d.r === 'admin' ? 'admin' : 'peserta', 'edudigital');
 A.theme = () => { setTheme(app.dataset.theme === 'dark' ? 'light' : 'dark'); if (S.user) go(S.page) };
 A.logout = async () => {
   if (!await confirmBox({ title: 'Keluar dari Aplikasi?', msg: 'Sesi Anda akan diakhiri. Anda perlu masuk kembali untuk menggunakan aplikasi ini.', ok: 'Ya, Keluar', cancel: 'Batal', icon: 'logout' })) return;
-  await busy(async () => { try { if (!IS_PREVIEW && S.role === 'admin') await sb.auth.signOut() } catch { } try { localStorage.removeItem('mgmp_uid') } catch { } }, 'Keluar…');
+  await busy(async () => { try { if (!IS_PREVIEW && S.role === 'admin') await sb.auth.signOut(); else if (!IS_PREVIEW && tok()) await sb.rpc('logout_anggota', { p_token: tok() }) } catch { } setTok('') }, 'Keluar…');
   stopMedia(); clearInterval(S.pti); S.pti = null; S.user = null; S.role = null; bkOff(); loginView();
 };
 A.lm = (d, t, e) => { e?.preventDefault?.(); if (d.m === 'daftar' || d.m === 'lupa') { S.pre = ''; S.rec = null } S.lm = d.m; loginView() };
@@ -1723,12 +1915,14 @@ FM.fr = async f => {
   if (tl > fmtD(new Date()) || tl < '1940-01-01') throw new Error('Tanggal lahir tidak valid.');
   const ADA = 'Akun sudah ada: tanggal lahir tersebut sudah terdaftar, sehingga pendaftaran tidak dapat dilanjutkan. Silakan masuk dengan akun Anda atau hubungi admin MGMP.';
   if (IS_PREVIEW) { if (mem.anggota.some(x => x.tanggal_lahir === tl)) throw new Error(ADA) }
-  else { const { data: dp, error: de } = await sb.from('anggota').select('id').eq('tanggal_lahir', tl).limit(1); if (!de && dp && dp.length) throw new Error(ADA) }
   const un = ddmmyyyy(tl); // username dan password otomatis = tanggal lahir (HHBBTTTT)
   const row = { kode_anggota: 'REG-' + Date.now().toString(36).toUpperCase().slice(-6) + Math.random().toString(36).slice(2, 4).toUpperCase(), nip_niy: nip || null, nuptk: nup || null, nama_lengkap: nama, jenis_kelamin: d.jenis_kelamin, tempat_lahir: tmp, tanggal_lahir: tl, asal_sekolah: d.asal_sekolah.trim(), jabatan_mgmp: 'Anggota', username: un, password: un, status: 'Menunggu' };
   try {
     if (IS_PREVIEW) { chk('anggota', row); mem.anggota.push({ id: uid(), created_at: new Date().toISOString(), ...row }) }
-    else { const { error } = await sb.from('anggota').insert(row); if (error) throw error }
+    else {
+      const r = await RPC('daftar_anggota', { p_nama: nama, p_jk: d.jenis_kelamin, p_nip: nip || null, p_nuptk: nup || null, p_tempat: tmp, p_tgl: tl, p_asal: d.asal_sekolah.trim() });
+      if (!r?.ok) throw new Error(r?.error === 'ADA' ? ADA : r?.error === 'TERLALU_BANYAK' ? 'Terlalu banyak pendaftaran saat ini. Coba lagi nanti.' : 'Data pendaftaran tidak valid. Periksa kembali isian Anda.');
+    }
   } catch (x) {
     const m = String(x?.message || x);
     if (/status/i.test(m) && /column|schema/i.test(m)) throw new Error('Fitur pendaftaran belum aktif di database. Admin perlu menjalankan SQL migrasi pendaftaran di Supabase.');
@@ -1740,18 +1934,24 @@ FM.fr = async f => {
   snd(1); S.rg = { un }; S.lm = 'ok'; loginView();
 };
 FM.fq = async f => {
-  const tl = String(fd(f).tanggal_lahir || '').trim(), now = Date.now(); S.fa = S.fa || { n: 0, until: 0 };
+  const dq = fd(f), tl = String(dq.tanggal_lahir || '').trim(), tp = String(dq.tempat_lahir || '').trim().replace(/\s+/g, ' '), now = Date.now(); S.fa = S.fa || { n: 0, until: 0 };
   if (now < S.fa.until) throw new Error(`Terlalu banyak percobaan. Coba lagi dalam ${Math.ceil((S.fa.until - now) / 1000)} detik.`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(tl) || isNaN(new Date(tl).getTime()) || tl > fmtD(new Date()) || tl < '1940-01-01') throw new Error('Tanggal lahir tidak valid.');
-  const rows = IS_PREVIEW ? mem.anggota.filter(x => x.tanggal_lahir === tl) : await (async () => { const { data, error } = await sb.from('anggota').select('id,nama_lengkap,username,status').eq('tanggal_lahir', tl); if (error) throw error; return data || [] })();
-  if (!rows.length) { S.fa.n++; if (S.fa.n >= 5) { S.fa = { n: 0, until: now + 60000 } } throw new Error('Tanggal lahir tidak ditemukan. Pastikan sama dengan yang Anda daftarkan, atau hubungi admin MGMP.') }
-  if (rows.length > 1) throw new Error('Ada lebih dari satu akun dengan tanggal lahir tersebut. Hubungi admin MGMP untuk memulihkan akun Anda.');
-  const r = rows[0];
-  if (r.status === 'Menunggu') throw new Error('Akun Anda masih menunggu persetujuan admin MGMP, sehingga belum dapat dipulihkan.');
-  if (r.status === 'Nonaktif') throw new Error('Akun Anda dinonaktifkan. Hubungi admin MGMP.');
-  const pw = ddmmyyyy(tl);
-  await DB.set('anggota', r.id, { password: pw });
-  S.fa = { n: 0, until: 0 }; S.rec = { nama: r.nama_lengkap, username: r.username, password: pw }; S.pre = r.username; snd(1); S.lm = 'lupa_ok'; loginView();
+  if (tp.length < 2) throw new Error('Tempat lahir wajib diisi.');
+  const NF = 'Data tidak cocok. Pastikan tanggal dan tempat lahir sama dengan yang Anda daftarkan, atau hubungi admin MGMP.';
+  let r;
+  if (IS_PREVIEW) {
+    const rows = mem.anggota.filter(x => x.tanggal_lahir === tl && String(x.tempat_lahir || '').trim().toLowerCase() === tp.toLowerCase());
+    if (!rows.length) { S.fa.n++; if (S.fa.n >= 5) { S.fa = { n: 0, until: now + 60000 } } throw new Error(NF) }
+    if (rows.length > 1) throw new Error('Ada lebih dari satu akun dengan data tersebut. Hubungi admin MGMP untuk memulihkan akun Anda.');
+    if (rows[0].status === 'Menunggu') throw new Error('Akun Anda masih menunggu persetujuan admin MGMP, sehingga belum dapat dipulihkan.');
+    if (rows[0].status === 'Nonaktif') throw new Error('Akun Anda dinonaktifkan. Hubungi admin MGMP.');
+    const pw0 = ddmmyyyy(tl); await DB.set('anggota', rows[0].id, { password: pw0 }); r = { ok: true, nama: rows[0].nama_lengkap, username: rows[0].username, password: pw0 };
+  } else {
+    r = await RPC('lupa_password', { p_tgl: tl, p_tempat: tp });
+    if (!r?.ok) { S.fa.n++; if (S.fa.n >= 5) { S.fa = { n: 0, until: now + 60000 } } throw new Error({ TERLALU_BANYAK: 'Terlalu banyak percobaan. Coba lagi dalam 10 menit.', GANDA: 'Ada lebih dari satu akun dengan data tersebut. Hubungi admin MGMP untuk memulihkan akun Anda.', MENUNGGU: 'Akun Anda masih menunggu persetujuan admin MGMP, sehingga belum dapat dipulihkan.', NONAKTIF: 'Akun Anda dinonaktifkan. Hubungi admin MGMP.' }[r?.error] || NF) }
+  }
+  S.fa = { n: 0, until: 0 }; S.rec = { nama: r.nama, username: r.username, password: r.password }; S.pre = r.username; snd(1); S.lm = 'lupa_ok'; loginView();
 };
 FM.fl = async f => { const d = fd(f), u = String(d.u || '').trim(); const adm = IS_PREVIEW ? u.toLowerCase() === 'admin' : u.includes('@'); await login(adm ? 'admin' : 'anggota', u, d.p) };
 
@@ -1766,8 +1966,9 @@ app.addEventListener('input', e => { const t = e.target; if ('filter' in t.datas
   if (!IS_PREVIEW) {
     try {
       const { data } = await sb.auth.getSession();
-      if (data.session) { S.role = 'admin'; S.user = { id: data.session.user.id, email: data.session.user.email }; await busy(loadAll, 'Memuat data…'); return start() }
-      const id = localStorage.getItem('mgmp_uid'); if (id) { S.role = 'anggota'; S.user = { id }; await busy(loadAll, 'Memuat data…'); return start() }
+      if (data.session) { const { data: isAdm } = await sb.rpc('saya_admin'); if (isAdm === true) { S.role = 'admin'; S.user = { id: data.session.user.id, email: data.session.user.email }; await busy(loadAll, 'Memuat data…'); return start() } await sb.auth.signOut() }
+      try { localStorage.removeItem('mgmp_uid') } catch { }
+      if (tok()) { S.role = 'anggota'; S.user = { id: null }; await busy(loadAll, 'Memuat data…'); return start() }
     } catch { S.user = null; S.role = null }
   }
   loginView();

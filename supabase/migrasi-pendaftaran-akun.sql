@@ -14,25 +14,11 @@ alter table public.anggota
 
 create index if not exists anggota_status_idx on public.anggota (status);
 
--- 2. Izinkan pengunjung (anon) MENDAFTAR, tetapi hanya sebagai 'Menunggu'.
---    Pendaftar tidak bisa mengaktifkan dirinya sendiri, memilih jabatan lain,
---    atau menyisipkan foto/data wajah lewat jalur ini.
+-- 2. Pendaftaran mandiri kini dilakukan lewat fungsi server daftar_anggota()
+--    (dibuat oleh migrasi-keamanan-server.sql). Pengunjung TIDAK diberi akses INSERT langsung
+--    ke tabel anggota, supaya tidak bisa memilih status 'Aktif' sendiri.
 alter table public.anggota enable row level security;
-
-grant insert on public.anggota to anon;
-
 drop policy if exists "Pendaftaran mandiri anggota" on public.anggota;
-create policy "Pendaftaran mandiri anggota"
-  on public.anggota
-  for insert
-  to anon
-  with check (
-    status = 'Menunggu'
-    and jabatan_mgmp = 'Anggota'
-    and tanggal_lahir is not null
-    and foto_url is null
-    and face_descriptor is null
-  );
 
 -- 2b. Tolak pendaftaran mandiri jika tanggal lahir sudah terdaftar (pelindung di database).
 --     Hanya berlaku untuk INSERT berstatus 'Menunggu' (pendaftaran mandiri). Penambahan oleh admin,
@@ -59,11 +45,4 @@ create trigger trg_tolak_pendaftaran_ganda
   before insert on public.anggota
   for each row execute function public.tolak_pendaftaran_ganda();
 
--- 3. PERIKSA (wajib): daftar kebijakan yang berlaku pada tabel anggota.
---    Jika ada kebijakan untuk anon/public dengan cmd = 'ALL' atau 'INSERT'
---    yang kondisinya 'true' (tanpa batas), pendaftar bisa melewati persetujuan
---    dengan mengirim status = 'Aktif'. Ganti kebijakan itu agar tidak mencakup INSERT.
-select policyname, roles, cmd, with_check
-from pg_policies
-where schemaname = 'public' and tablename = 'anggota'
-order by policyname;
+-- 3. Lanjutkan dengan menjalankan migrasi-keamanan-server.sql (mengunci semua tabel dari pengunjung).

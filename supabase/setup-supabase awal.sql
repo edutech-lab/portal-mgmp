@@ -124,9 +124,8 @@ create index if not exists idx_konten_created     on public.konten (created_at d
 
 -- ---------------------------------------------------------------------
 -- 2. ROW LEVEL SECURITY
---    Hybrid login: Admin = role "authenticated" (Supabase Auth),
---    Anggota = role "anon" (login via tabel anggota).
---    Keduanya diberi akses penuh agar tidak ada "permission denied".
+--    RLS diaktifkan TANPA kebijakan terbuka. Kebijakan, akses admin, dan fungsi login anggota
+--    dibuat oleh supabase/migrasi-keamanan-server.sql (WAJIB dijalankan setelah file ini).
 -- ---------------------------------------------------------------------
 alter table public.pengaturan     enable row level security;
 alter table public.anggota        enable row level security;
@@ -134,18 +133,6 @@ alter table public.pertemuan      enable row level security;
 alter table public.presensi       enable row level security;
 alter table public.ketidakhadiran enable row level security;
 alter table public.konten         enable row level security;
-
-do $$
-declare t text;
-begin
-  foreach t in array array['pengaturan','anggota','pertemuan','presensi','ketidakhadiran','konten'] loop
-    execute format('drop policy if exists "akses_penuh_%1$s" on public.%1$s', t);
-    execute format('create policy "akses_penuh_%1$s" on public.%1$s for all to anon, authenticated using (true) with check (true)', t);
-  end loop;
-end $$;
-
-grant usage on schema public to anon, authenticated;
-grant select, insert, update, delete on all tables in schema public to anon, authenticated;
 
 -- ---------------------------------------------------------------------
 -- 3. STORAGE (SETUP FOLDER)
@@ -162,21 +149,10 @@ on conflict (id) do update
       file_size_limit = excluded.file_size_limit,
       allowed_mime_types = excluded.allowed_mime_types;
 
-drop policy if exists "mgmp_storage_select" on storage.objects;
-drop policy if exists "mgmp_storage_insert" on storage.objects;
-drop policy if exists "mgmp_storage_update" on storage.objects;
-drop policy if exists "mgmp_storage_delete" on storage.objects;
-
-create policy "mgmp_storage_select" on storage.objects for select to anon, authenticated
-  using (bucket_id in ('logo','foto-anggota'));
-create policy "mgmp_storage_insert" on storage.objects for insert to anon, authenticated
-  with check (bucket_id in ('logo','foto-anggota'));
-create policy "mgmp_storage_update" on storage.objects for update to anon, authenticated
-  using (bucket_id in ('logo','foto-anggota')) with check (bucket_id in ('logo','foto-anggota'));
-create policy "mgmp_storage_delete" on storage.objects for delete to anon, authenticated
-  using (bucket_id in ('logo','foto-anggota'));
+-- Kebijakan storage dibuat oleh supabase/migrasi-keamanan-server.sql.
 
 -- Muat ulang cache skema API agar kolom baru langsung terbaca
 notify pgrst, 'reload schema';
 
--- Selesai. Lanjut: daftarkan 1 akun Admin di Authentication > Users.
+-- Selesai. Lanjut: daftarkan 1 akun Admin di Authentication > Users, lalu jalankan
+-- migrasi-keamanan-server.sql (terakhir, setelah semua migrasi lain).

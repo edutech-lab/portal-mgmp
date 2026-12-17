@@ -35,3 +35,7 @@ Halaman login mendukung pendaftaran mandiri (tombol *Buat Akun*) dengan persetuj
 ## Media Sosial & Galeri Dokumentasi
 Dashboard menampilkan tautan YouTube, TikTok, Instagram, dan galeri dokumentasi yang diatur Admin di menu *Pengaturan*.
 Jalankan `supabase/migrasi-tautan-media-sosial.sql` lebih dulu; lihat `PANDUAN.md` bagian 10.
+
+## Keamanan (v3.3)
+Pemeriksaan presensi dan hak akses kini dilakukan di server (fungsi Supabase), bukan di HP. Jalankan
+`supabase/migrasi-keamanan-server.sql` TERAKHIR setelah migrasi lain, sebelum men-deploy index.html v3.3; lihat `PANDUAN.md` bagian 11.
